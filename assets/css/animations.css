@@ -1,0 +1,205 @@
+/* ==========================================
+   KEYFRAMES & CINEMATIC MOTION
+========================================== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cinematicTextIn {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(22px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heartPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes drawStroke {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes penWrite {
+  from { transform: translateY(0) rotate(-6deg); }
+  to { transform: translateY(-3px) rotate(6deg); }
+}
+
+@keyframes eqBounce {
+  from { height: 4px; }
+  to { height: 14px; }
+}
+
+@keyframes mouseFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+@keyframes mouseWheel {
+  0% { opacity: 0; transform: translateY(0); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(12px); }
+}
+
+@keyframes floatingHeart {
+  0%, 100% { transform: translateY(0) rotate(45deg); }
+  50% { transform: translateY(-14px) rotate(45deg); }
+}
+
+/* ==========================================
+   CINEMATIC INTRO SEQUENCE
+========================================== */
+.floral-draw {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: drawStroke 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.floral-draw-delay {
+  animation-delay: 0.45s;
+}
+
+.floral-bloom {
+  opacity: 0;
+  transform-origin: center;
+  animation: fadeIn 0.8s ease 0.9s forwards;
+}
+
+.intro-kicker {
+  opacity: 0;
+  animation: cinematicTextIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+}
+
+.intro-title {
+  opacity: 0;
+  animation: cinematicTextIn 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.95s forwards;
+}
+
+.intro-heart-glow {
+  opacity: 0;
+  animation: cinematicTextIn 0.9s ease 1.45s forwards;
+}
+
+.intro-heart-svg {
+  animation: heartPulse 2s ease-in-out 2.1s infinite;
+}
+
+.intro-enter-btn {
+  opacity: 0;
+  animation: cinematicTextIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.85s forwards;
+}
+
+/* ==========================================
+   HERO ENTRANCE ANIMATIONS
+========================================== */
+.hero-left,
+.hero-right,
+.scroll-indicator {
+  opacity: 0;
+}
+
+.hero.animate .hero-left {
+  animation: cinematicTextIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero.animate .hero-right {
+  animation: cinematicTextIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+}
+
+.hero.animate .scroll-indicator {
+  animation: fadeIn 0.9s ease 0.85s forwards;
+}
+
+.mouse {
+  animation: mouseFloat 2.2s ease-in-out infinite;
+}
+
+.mouse span {
+  animation: mouseWheel 1.9s infinite;
+}
+
+.heart {
+  animation: floatingHeart 5.5s ease-in-out infinite;
+}
+
+.h2 { animation-delay: 0.9s; }
+.h3 { animation-delay: 1.8s; }
+.h4 { animation-delay: 2.7s; }
+.h5 { animation-delay: 3.6s; }
+.h6 { animation-delay: 4.5s; }
+
+/* ==========================================
+   SCROLL STORYTELLING REVEALS & IMAGE MASKS
+========================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--stagger, 0) * 90ms);
+  will-change: opacity, transform;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.polaroid-card.reveal {
+  transform: translateY(34px) rotate(var(--tilt, 0deg));
+}
+
+.polaroid-card.reveal.active {
+  transform: translateY(0) rotate(var(--tilt, 0deg));
+}
+
+.polaroid-card.reveal.active:hover {
+  transform: translateY(-10px) rotate(0deg) scale(1.02);
+}
+
+/* Soft Mask Image Reveal */
+.image-mask-reveal {
+  clip-path: inset(8% 0 8% 0 round 12px);
+  transition: clip-path 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.active .image-mask-reveal,
+.hero.animate .image-mask-reveal {
+  clip-path: inset(0 0 0 0 round 12px);
+}
+
+.hero.animate .hero-arch-frame.image-mask-reveal {
+  clip-path: inset(0 0 0 0 round 220px 220px 22px 22px);
+}
+
+.ending-heart-svg {
+  animation: heartPulse 2.2s ease-in-out infinite;
+}
+
+/* ==========================================
+   OFF-SCREEN PAUSE & ACCESSIBILITY REDUCED MOTION
+========================================== */
+body.is-hidden-tab *,
+body.is-hidden-tab *::before,
+body.is-hidden-tab *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-3d {
+    transform: none !important;
+  }
+
+  .floral-accent {
+    transform: none !important;
+  }
+}

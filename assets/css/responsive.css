@@ -1,0 +1,310 @@
+/* ==========================================
+   LARGE TABLETS & SMALL LAPTOPS (<= 1200px)
+========================================== */
+@media (max-width: 1200px) {
+  section {
+    padding: 96px 6%;
+  }
+
+  .meet-cards-grid,
+  .dreams-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ==========================================
+   TABLETS (<= 992px)
+========================================== */
+@media (max-width: 992px) {
+  .nav-menu {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .mobile-nav {
+    display: block;
+  }
+
+  .hero {
+    padding: calc(var(--nav-height) + 32px) 6% 88px;
+  }
+
+  .hero-container {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+    gap: 44px;
+  }
+
+  .hero-left {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-divider {
+    width: 220px;
+  }
+
+  .hero-image-wrapper {
+    width: min(370px, 85vw);
+  }
+
+  .hero-floral-badge {
+    left: 50%;
+    bottom: -16px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .meet-feature-banner,
+  .scrapbook-sheet {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .scrapbook-photo-frame img {
+    height: 250px;
+  }
+
+  .timeline-line {
+    left: 24px;
+    transform: none;
+  }
+
+  .timeline-item {
+    width: 100%;
+    left: 0 !important;
+    padding: 18px 0 18px 66px;
+    text-align: left !important;
+  }
+
+  .timeline-item.left .timeline-node,
+  .timeline-item.right .timeline-node {
+    left: 7px;
+    right: auto;
+    top: 36px;
+  }
+
+  .polaroid-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 22px;
+  }
+
+  .reasons-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ==========================================
+   MOBILE PHONES (<= 768px)
+========================================== */
+@media (max-width: 768px) {
+  section {
+    padding: 76px 5%;
+  }
+
+  .section-header {
+    margin-bottom: 50px;
+  }
+
+  .floral-accent {
+    width: 140px;
+    height: 140px;
+  }
+
+  .scroll-indicator {
+    display: none;
+  }
+
+  .meet-cards-grid,
+  .dreams-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .countdown-card {
+    padding: 30px 18px;
+  }
+
+  .countdown-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .scrapbook-page {
+    padding: 18px;
+  }
+
+  .scrapbook-sheet {
+    padding: 18px;
+  }
+
+  .constellation-sky {
+    height: 390px;
+  }
+
+  .constellation-popup {
+    right: 12px;
+    bottom: 12px;
+    width: calc(100% - 24px);
+    padding: 16px 18px;
+  }
+
+  .meet-story {
+    padding: 34px 24px;
+  }
+
+  .polaroid-gallery {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    gap: 28px;
+    margin-bottom: 72px;
+  }
+
+  .reasons-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .letter-paper {
+    padding: 38px 24px 36px;
+  }
+
+  .letter-border-inner {
+    inset: 10px;
+  }
+
+  .ink-text {
+    font-size: 1.38rem;
+    line-height: 36px;
+  }
+
+  .cake-scene {
+    transform: scale(0.92);
+  }
+
+  .lightbox button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .lightbox-close { top: 16px; right: 16px; }
+  .lightbox-prev { left: 12px; }
+  .lightbox-next { right: 12px; }
+
+  .music-player {
+    left: 14px;
+    bottom: 14px;
+    padding: 5px 10px 5px 6px;
+    gap: 8px;
+  }
+
+  .music-volume-wrap {
+    display: none;
+  }
+
+  .back-to-top {
+    right: 14px;
+    bottom: 14px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE (<= 480px)
+========================================== */
+@media (max-width: 480px) {
+  .hero {
+    padding: calc(var(--nav-height) + 22px) 5% 68px;
+  }
+
+  .hero-tag {
+    padding: 7px 14px;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+  }
+
+  .hero-btn,
+  .intro-enter-btn,
+  .watch-again-btn {
+    width: 100%;
+    max-width: 290px;
+    padding: 15px 24px;
+  }
+
+  .hero-image-wrapper {
+    width: min(300px, 84vw);
+  }
+
+  .timeline-item {
+    padding-left: 54px;
+  }
+
+  .timeline-line {
+    left: 18px;
+  }
+
+  .timeline-item.left .timeline-node,
+  .timeline-item.right .timeline-node {
+    left: 2px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .timeline-content {
+    padding: 22px 20px;
+  }
+
+  .envelope-wrapper {
+    height: 226px;
+  }
+
+  .letter-paper {
+    padding: 32px 18px 28px;
+  }
+
+  .ink-text {
+    font-size: 1.24rem;
+    line-height: 34px;
+  }
+
+  .cake-scene {
+    transform: scale(0.8);
+    height: 270px;
+  }
+
+  .cake.is-cut {
+    transform: translateX(-20px);
+  }
+
+  .gift-stage {
+    transform: scale(0.9);
+  }
+
+  .cake-btn,
+  .gift-v4-btn {
+    width: 100%;
+    max-width: 280px;
+    padding: 15px 24px;
+  }
+
+  .gift-v4-wrapper.open .gift-v4-message {
+    padding: 24px 20px;
+  }
+
+  .vault-box {
+    min-height: 420px;
+    padding: 28px 18px;
+  }
+
+  .vault-secret-content {
+    padding: 24px 18px;
+  }
+}

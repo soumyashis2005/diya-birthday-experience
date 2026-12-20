@@ -1,0 +1,1464 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Happy Birthday, Diya — A luxury cinematic romantic birthday experience and interactive love story."
+    />
+    <meta name="theme-color" content="#572B3A" />
+
+    <title>Happy Birthday, Diya ❤️</title>
+
+    <!-- Google Fonts: Playfair Display, Great Vibes, Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="icon" type="image/png" href="assets/images/icons/favicon.png" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/cake.css" />
+    <link rel="stylesheet" href="assets/css/gift-v4.css" />
+    <link rel="stylesheet" href="assets/css/animations.css" />
+    <link rel="stylesheet" href="assets/css/responsive.css" />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+
+  <body data-tone="ivory">
+    <!-- Scroll Progress Bar -->
+    <div class="progress-container" aria-hidden="true">
+      <div class="progress-bar"></div>
+    </div>
+
+    <!-- Live Ambient Canvas (Rose Petals, Golden Dust, Glowing Hearts, Twinkling Stars) -->
+    <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+    <!-- Real-Time Celebration Physics Canvas (Rockets, Fireworks, Confetti, Heart Bursts) -->
+    <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Subtle Light Rays & Bokeh Overlay -->
+    <div class="atmosphere-rays" aria-hidden="true">
+      <span class="light-ray ray-1"></span>
+      <span class="light-ray ray-2"></span>
+      <span class="bokeh bokeh-1"></span>
+      <span class="bokeh bokeh-2"></span>
+      <span class="bokeh bokeh-3"></span>
+    </div>
+
+    <!-- ==========================================
+         [03] CINEMATIC LOADING EXPERIENCE
+    =========================================== -->
+    <section
+      id="cinematic-intro"
+      class="cinematic-intro"
+      role="status"
+      aria-label="Loading Diya's Birthday Experience"
+    >
+      <canvas id="introParticles" class="intro-particles" aria-hidden="true"></canvas>
+
+      <div class="intro-stage">
+        <svg
+          class="intro-floral"
+          viewBox="0 0 260 90"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            class="floral-draw"
+            d="M20 55 C60 25, 95 25, 130 48 C165 25, 200 25, 240 55"
+            stroke="currentColor"
+            stroke-width="1.3"
+            stroke-linecap="round"
+          />
+          <path
+            class="floral-draw floral-draw-delay"
+            d="M78 36 C68 18, 86 8, 96 26 C88 34, 82 36, 78 36 Z"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path
+            class="floral-draw floral-draw-delay"
+            d="M182 36 C192 18, 174 8, 164 26 C172 34, 178 36, 182 36 Z"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <circle class="floral-bloom" cx="130" cy="48" r="5" fill="currentColor" />
+          <circle class="floral-bloom" cx="112" cy="40" r="2.2" fill="currentColor" />
+          <circle class="floral-bloom" cx="148" cy="40" r="2.2" fill="currentColor" />
+        </svg>
+
+        <p class="intro-kicker">A Special Day For Someone Special</p>
+
+        <h1 class="intro-title">Happy Birthday, Diya</h1>
+
+        <div class="intro-heart-glow" aria-hidden="true">
+          <span class="intro-heart-halo"></span>
+          <svg class="intro-heart-svg" viewBox="0 0 36 32" fill="none">
+            <path
+              d="M18 29.5 C18 29.5 3 19.8 3 10.2 C3 5.7 6.6 2.5 10.8 2.5 C13.8 2.5 16.4 4.2 18 6.8 C19.6 4.2 22.2 2.5 25.2 2.5 C29.4 2.5 33 5.7 33 10.2 C33 19.8 18 29.5 18 29.5 Z"
+              fill="url(#introHeartGrad)"
+              stroke="#C59B5F"
+              stroke-width="1.1"
+            />
+            <defs>
+              <linearGradient id="introHeartGrad" x1="3" y1="2" x2="33" y2="30" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C98791" />
+                <stop offset="100%" stop-color="#572B3A" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <button type="button" id="enterStoryBtn" class="intro-enter-btn magnetic-btn">
+          <span>Enter Celebration</span>
+          <i data-lucide="sparkles"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         NAVIGATION BAR
+    =========================================== -->
+    <nav class="navbar" id="navbar" aria-label="Primary Navigation">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-brand" aria-label="Diya Birthday Home">
+          <span class="nav-brand-script">Diya</span>
+          <span class="nav-brand-dot" aria-hidden="true"></span>
+        </a>
+
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#hero" class="nav-link active">Home</a></li>
+          <li><a href="#countdown" class="nav-link">Countdown</a></li>
+          <li><a href="#journey" class="nav-link">Our Journey</a></li>
+          <li><a href="#memories" class="nav-link">Memories</a></li>
+          <li><a href="#scrapbook" class="nav-link">Scrapbook</a></li>
+          <li><a href="#birthday-letter" class="nav-link">Letter</a></li>
+          <li><a href="#grand-finale" class="nav-link">Surprise</a></li>
+        </ul>
+
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <span class="nav-toggle-line"></span>
+          <span class="nav-toggle-line"></span>
+          <span class="nav-toggle-line"></span>
+        </button>
+      </div>
+
+      <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+        <ul class="mobile-nav-list">
+          <li><a href="#hero" class="mobile-nav-link active">Home</a></li>
+          <li><a href="#countdown" class="mobile-nav-link">Countdown</a></li>
+          <li><a href="#journey" class="mobile-nav-link">Our Journey</a></li>
+          <li><a href="#memories" class="mobile-nav-link">Memories</a></li>
+          <li><a href="#scrapbook" class="mobile-nav-link">Scrapbook</a></li>
+          <li><a href="#love-constellation" class="mobile-nav-link">Constellation</a></li>
+          <li><a href="#birthday-letter" class="mobile-nav-link">Birthday Letter</a></li>
+          <li><a href="#grand-finale" class="mobile-nav-link">Surprise</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ==========================================
+         MAIN CONTENT
+    =========================================== -->
+    <main>
+      <!-- ==========================================
+           [04] HERO SECTION
+      =========================================== -->
+      <header id="hero" class="hero" data-theme-tone="ivory">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-overlay" aria-hidden="true"></div>
+
+        <svg
+          class="floral-accent floral-top-left parallax-layer"
+          data-depth="0.03"
+          viewBox="0 0 220 220"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M16 198C40 132 82 76 164 34" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+          <path d="M52 138C30 124 22 100 32 76C54 84 68 108 52 138Z" stroke="currentColor" stroke-width="1.1" />
+          <path d="M96 92C76 74 74 48 92 28C110 42 114 70 96 92Z" stroke="currentColor" stroke-width="1.1" />
+          <path d="M116 118C144 108 168 118 184 140C156 148 130 140 116 118Z" stroke="currentColor" stroke-width="1.1" />
+          <circle cx="174" cy="28" r="5" stroke="currentColor" stroke-width="1.1" />
+          <circle cx="192" cy="48" r="3" fill="currentColor" opacity="0.45" />
+        </svg>
+
+        <svg
+          class="floral-accent floral-bottom-right parallax-layer"
+          data-depth="-0.03"
+          viewBox="0 0 220 220"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M204 22C180 88 138 144 56 186" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+          <path d="M168 82C190 96 198 120 188 144C166 136 152 112 168 82Z" stroke="currentColor" stroke-width="1.1" />
+          <path d="M124 128C144 146 146 172 128 192C110 178 106 150 124 128Z" stroke="currentColor" stroke-width="1.1" />
+          <circle cx="46" cy="192" r="5" stroke="currentColor" stroke-width="1.1" />
+        </svg>
+
+        <div class="floating-hearts" aria-hidden="true">
+          <span class="heart h1"></span>
+          <span class="heart h2"></span>
+          <span class="heart h3"></span>
+          <span class="heart h4"></span>
+          <span class="heart h5"></span>
+          <span class="heart h6"></span>
+        </div>
+
+        <div class="hero-container">
+          <div class="hero-left">
+            <p class="hero-tag">
+              <i data-lucide="sparkles"></i>
+              <span>Happy Birthday My Love</span>
+              <i data-lucide="sparkles"></i>
+            </p>
+
+            <h1 class="hero-heading">
+              <span class="hero-title">Happy Birthday,</span>
+              <span class="hero-name">Diya</span>
+            </h1>
+
+            <div class="hero-divider" aria-hidden="true">
+              <span></span>
+              <i data-lucide="heart"></i>
+              <span></span>
+            </div>
+
+            <p class="hero-subtitle">
+              Today is all about you, my favourite person.
+            </p>
+            <p class="hero-quote">
+              Every love story is beautiful, but ours is my favorite.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#journey" class="hero-btn magnetic-btn">
+                <span>Enter Our Love Story</span>
+                <i data-lucide="arrow-down"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="hero-image-wrapper tilt-3d" data-tilt-strength="7">
+              <div class="hero-glow" aria-hidden="true"></div>
+              <div class="hero-ring" aria-hidden="true"></div>
+              <div class="hero-arch-frame image-mask-reveal">
+                <img
+                  src="assets/images/hero/diya-hero.png"
+                  alt="Diya smiling in a pink churidar"
+                  class="hero-image"
+                />
+              </div>
+              <div class="hero-floral-badge" aria-hidden="true">
+                <i data-lucide="flower-2"></i>
+                <span>My Forever</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="#countdown" class="scroll-indicator" aria-label="Scroll to Birthday Countdown">
+          <span>Scroll</span>
+          <div class="mouse" aria-hidden="true">
+            <span></span>
+          </div>
+        </a>
+      </header>
+
+      <!-- ==========================================
+           [05] LIVE BIRTHDAY COUNTDOWN (22 DECEMBER, ASIA/KOLKATA)
+      =========================================== -->
+      <section id="countdown" class="countdown-section" data-theme-tone="warm">
+        <div class="section-header reveal">
+          <p class="section-tag">
+            <i data-lucide="clock"></i>
+            <span>22 December</span>
+          </p>
+          <h2 class="section-title">Counting Every Second Until Your Day</h2>
+          <p class="section-description">
+            Counting down in real time to <strong>22 December</strong>.
+          </p>
+        </div>
+
+        <div class="countdown-card reveal">
+          <div class="countdown-grid" id="countdownGrid" aria-live="off">
+            <div class="countdown-unit">
+              <span class="countdown-value" id="cdDays">00</span>
+              <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-value" id="cdHours">00</span>
+              <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-value" id="cdMinutes">00</span>
+              <span class="countdown-label">Minutes</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-value" id="cdSeconds">00</span>
+              <span class="countdown-label">Seconds</span>
+            </div>
+          </div>
+
+          <div class="countdown-celebration" id="countdownCelebration" hidden>
+            <p class="countdown-celebration-title">It's Your Special Day, Diya!</p>
+            <p class="countdown-celebration-sub">
+              Happy Birthday, My Love! Let the celebration begin.
+            </p>
+            <a href="#grand-finale" class="hero-btn magnetic-btn countdown-jump-btn">
+              <span>Go To Birthday Celebration</span>
+              <i data-lucide="sparkles"></i>
+            </a>
+          </div>
+
+          <div class="countdown-controls">
+            <button
+              type="button"
+              id="previewCelebrationBtn"
+              class="replay-btn"
+            >
+              <i data-lucide="party-popper"></i>
+              <span>Preview Birthday Celebration</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           [06] OUR LOVE STORY TIMELINE
+      =========================================== -->
+      <section id="journey" class="journey" data-theme-tone="warm">
+        <div class="section-header reveal">
+          <p class="section-tag">
+            <i data-lucide="heart"></i>
+            <span>Our Journey</span>
+          </p>
+          <h2 class="section-title">Every Beautiful Memory Started Here</h2>
+          <p class="section-description">
+            From a simple Instagram follow request to becoming each other's
+            favorite person, every moment brought us closer.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-line" aria-hidden="true"></div>
+
+          <article class="timeline-item left reveal stagger-item" style="--stagger: 0;">
+            <span class="timeline-node" aria-hidden="true">
+              <i data-lucide="heart"></i>
+            </span>
+            <div class="timeline-content">
+              <span class="timeline-date">
+                <i data-lucide="calendar"></i>
+                <span>July 2025</span>
+              </span>
+              <h3>Our Story Begins</h3>
+              <p>
+                I first saw you on Instagram, sent you a follow request, and you
+                accepted it. Soon, you followed me back, and our beautiful
+                journey quietly began.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item right reveal stagger-item" style="--stagger: 1;">
+            <span class="timeline-node" aria-hidden="true">
+              <i data-lucide="flower-2"></i>
+            </span>
+            <div class="timeline-content">
+              <span class="timeline-date">
+                <i data-lucide="message-circle"></i>
+                <span>Friendship</span>
+              </span>
+              <h3>Our First Conversation</h3>
+              <p>
+                A simple "Hi" turned into long conversations. Slowly, we started
+                knowing each other, laughing together, and becoming close
+                friends.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item left reveal stagger-item" style="--stagger: 2;">
+            <span class="timeline-node" aria-hidden="true">
+              <i data-lucide="heart"></i>
+            </span>
+            <div class="timeline-content">
+              <span class="timeline-date">
+                <i data-lucide="heart"></i>
+                <span>Instagram Notes</span>
+              </span>
+              <h3>Little Signs</h3>
+              <p>
+                You liked my Instagram Notes almost every day. I didn't know
+                where the story would go, but those little moments meant a lot
+                to me.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item right reveal stagger-item" style="--stagger: 3;">
+            <span class="timeline-node" aria-hidden="true">
+              <i data-lucide="flower-2"></i>
+            </span>
+            <div class="timeline-content">
+              <span class="timeline-date">
+                <i data-lucide="heart-handshake"></i>
+                <span>January 2026</span>
+              </span>
+              <h3>Crush Reveal</h3>
+              <p>
+                One day you told me something I'll never forget... I was your
+                crush.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item left reveal stagger-item" style="--stagger: 4;">
+            <span class="timeline-node" aria-hidden="true">
+              <i data-lucide="sparkles"></i>
+            </span>
+            <div class="timeline-content">
+              <span class="timeline-date">
+                <i data-lucide="mail"></i>
+                <span>February 2026</span>
+              </span>
+              <h3>Our Beginning</h3>
+              <p>
+                I said "I Love You", proposed to you on WhatsApp, and that
+                beautiful day, we officially became us.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           [07] FIRST MEETING EXPERIENCE
+      =========================================== -->
+      <section id="first-meet" class="first-meet" data-theme-tone="blush">
+        <div class="section-header reveal">
+          <p class="section-tag">
+            <i data-lucide="flower-2"></i>
+            <span>First Meet</span>
+          </p>
+          <h2 class="section-title">The Day I Finally Met You</h2>
+          <p class="section-description">
+            Some days become memories forever. 15 March 2026 will always be one
+            of them.
+          </p>
+        </div>
+
+        <div class="meet-layout">
+          <!-- Featured Photo + Date Typography Banner -->
+          <div class="meet-feature-banner reveal">
+            <div class="meet-feature-photo image-mask-reveal">
+              <img
+                src="assets/images/gallery/photo-2.webp"
+                alt="Rose bouquet from our first meet on 15 March 2026"
+                loading="lazy"
+              />
+            </div>
+            <div class="meet-feature-copy">
+              <span class="meet-date-display">15 March 2026</span>
+              <h3>One Memory We'll Never Forget</h3>
+              <p>
+                Since you stayed in a hostel, carrying the bouquet wasn't easy. We
+                went from one shop to another searching for a black poly bag. What
+                seemed like a small problem became one of our funniest and
+                sweetest memories.
+              </p>
+            </div>
+          </div>
+
+          <div class="meet-cards-grid">
+            <article class="meet-card reveal stagger-item" style="--stagger: 0;">
+              <div class="meet-icon">
+                <i data-lucide="calendar"></i>
+              </div>
+              <span class="meet-label">Special Date</span>
+              <h3>Date</h3>
+              <p class="meet-highlight">15 March 2026</p>
+            </article>
+
+            <article class="meet-card reveal stagger-item" style="--stagger: 1;">
+              <div class="meet-icon">
+                <i data-lucide="map-pin"></i>
+              </div>
+              <span class="meet-label">Where We Walked</span>
+              <h3>Places</h3>
+              <p>
+                In Front of GNIT<br />
+                Baromandir Ghat
+              </p>
+            </article>
+
+            <article class="meet-card reveal stagger-item" style="--stagger: 2;">
+              <div class="meet-icon">
+                <i data-lucide="sparkles"></i>
+              </div>
+              <span class="meet-label">Unforgettable Sight</span>
+              <h3>Your Beautiful Look</h3>
+              <p>
+                You wore a beautiful Pink Churidar, and you looked absolutely
+                stunning.
+              </p>
+            </article>
+
+            <article class="meet-card reveal stagger-item" style="--stagger: 3;">
+              <div class="meet-icon">
+                <i data-lucide="gift"></i>
+              </div>
+              <span class="meet-label">With Love</span>
+              <h3>Little Surprise</h3>
+              <p>
+                I brought a rose bouquet and some gifts, hoping to make your
+                smile even brighter.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           [08] INTERACTIVE POLAROID MEMORY GALLERY
+      =========================================== -->
+      <section id="memories" class="memories" data-theme-tone="ivory">
+        <div class="section-header reveal">
+          <p class="section-tag">
+            <i data-lucide="images"></i>
+            <span>Our Memories</span>
+          </p>
+          <h2 class="section-title">Every Picture Holds A Piece Of My Heart.</h2>
+          <p class="section-description">
+            Some moments fade with time, but these memories will always stay
+            close to my heart.
+          </p>
+        </div>
+
+        <div class="polaroid-gallery" role="list" aria-label="Our Memory Polaroids">
+          <figure class="polaroid-card tilt-3d reveal stagger-item" data-tilt-strength="5" style="--tilt: -2.4deg; --stagger: 0;" role="listitem">
+            <span class="polaroid-sticker" aria-hidden="true">♥</span>
+            <button type="button" class="polaroid-trigger" data-index="0" aria-label="Open Memory 1 in full screen">
+              <span class="polaroid-photo image-mask-reveal">
+                <img src="assets/images/gallery/photo-1.webp" alt="Memory 1" loading="lazy" />
+              </span>
+            </button>
+            <figcaption class="polaroid-caption">
+              <span class="polaroid-title">Memory 01</span>
+              <button type="button" class="polaroid-like" aria-label="Love Memory 1" aria-pressed="false">
+                <i data-lucide="heart"></i>
+              </button>
+            </figcaption>
+          </figure>
+
+          <figure class="polaroid-card tilt-3d reveal stagger-item" data-tilt-strength="5" style="--tilt: 1.9deg; --stagger: 1;" role="listitem">
+            <span class="polaroid-sticker sticker-gold" aria-hidden="true">✦</span>
+            <button type="button" class="polaroid-trigger" data-index="1" aria-label="Open Memory 2 in full screen">
+              <span class="polaroid-photo image-mask-reveal">
+                <img src="assets/images/gallery/photo-2.webp" alt="Memory 2" loading="lazy" />
+              </span>
+            </button>
+            <figcaption class="polaroid-caption">
+              <span class="polaroid-title">Memory 02</span>
+              <button type="button" class="polaroid-like" aria-label="Love Memory 2" aria-pressed="false">
+                <i data-lucide="heart"></i>
+              </button>
+            </figcaption>
+          </figure>
+
+          <figure class="polaroid-card tilt-3d reveal stagger-item" data-tilt-strength="5" style="--tilt: -1.6deg; --stagger: 2;" role="listitem">
+            <span class="polaroid-sticker" aria-hidden="true">♥</span>
+            <button type="button" class="polaroid-trigger" data-index="2" aria-label="Open Memory 3 in full screen">
+              <span class="polaroid-photo image-mask-reveal">
+                <img src="assets/images/gallery/photo-3.webp" alt="Memory 3" loading="lazy" />
+              </span>
+            </button>
+            <figcaption class="polaroid-caption">
+              <span class="polaroid-title">Memory 03</span>
+              <button type="button" class="polaroid-like" aria-label="Love Memory 3" aria-pressed="false">
+                <i data-lucide="heart"></i>
+              </button>
+            </figcaption>
+          </figure>
+
+          <figure class="polaroid-card tilt-3d reveal stagger-item" data-tilt-strength="5" style="--tilt: 2.2deg; --stagger: 3;" role="listitem">
+            <span class="polaroid-sticker sticker-gold" aria-hidden="true">♥</span>
+            <button type="button" class="polaroid-trigger" data-index="3" aria-label="Open Memory 4 in full screen">
+              <span class="polaroid-photo image-mask-reveal polaroid-landscape">
+                <img src="assets/images/gallery/photo-4.webp" alt="Memory 4" loading="lazy" />
+              </span>
+            </button>
+            <figcaption class="polaroid-caption">
+              <span class="polaroid-title">Memory 04</span>
+              <button type="button" class="polaroid-like" aria-label="Love Memory 4" aria-pressed="false">
+                <i data-lucide="heart"></i>
+              </button>
+            </figcaption>
+          </figure>
+
+          <figure class="polaroid-card tilt-3d reveal stagger-item" data-tilt-strength="5" style="--tilt: -2.1deg; --stagger: 4;" role="listitem">
+            <span class="polaroid-sticker" aria-hidden="true">♥</span>
+            <button type="button" class="polaroid-trigger" data-index="4" aria-label="Open Memory 5 in full screen">
+              <span class="polaroid-photo image-mask-reveal polaroid-landscape">
+                <img src="assets/images/gallery/photo-5.webp" alt="Memory 5" loading="lazy" />
+              </span>
+            </button>
+            <figcaption class="polaroid-caption">
+              <span class="polaroid-title">Memory 05</span>
+              <button type="button" class="polaroid-like" aria-label="Love Memory 5" aria-pressed="false">
+                <i data-lucide="heart"></i>
+              </button>
+            </figcaption>
+          </figure>
+
+          <figure class="polaroid-card tilt-3d reveal stagger-item" data-tilt-strength="5" style="--tilt: 1.5deg; --stagger: 5;" role="listitem">
+            <span class="polaroid-sticker sticker-gold" aria-hidden="true">♥</span>
+            <button type="button" class="polaroid-trigger" data-index="5" aria-label="Open Memory 6 in full screen">
+              <span class="polaroid-photo image-mask-reveal polaroid-landscape">
+                <img src="assets/images/gallery/photo-6.webp" alt="Memory 6" loading="lazy" />
+              </span>
+            </button>
+            <figcaption class="polaroid-caption">
+              <span class="polaroid-title">Memory 06</span>
+              <button type="button" class="polaroid-like" aria-label="Love Memory 6" aria-pressed="false">
+                <i data-lucide="heart"></i>
+              </button>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- ==========================================
+             [10] WHY I LOVE YOU (9 PRESERVED REASONS)
+        =========================================== -->
+        <div class="love-reasons">
+          <div class="love-reasons-header reveal">
+            <p class="section-tag">
+              <i data-lucide="heart"></i>
+              <span>From My Heart</span>
+            </p>
+            <h3>Why I Love You</h3>
+          </div>
+
+          <div class="reasons-grid">
+            <button type="button" class="reason-card reveal stagger-item" style="--stagger: 0;" aria-pressed="false">
+              <span class="reason-top"><span class="reason-index">01</span><span class="reason-icon"><i data-lucide="smile"></i></span></span>
+              <span class="reason-text">Your Beautiful Smile</span>
+            </button>
+            <button type="button" class="reason-card reveal stagger-item" style="--stagger: 1;" aria-pressed="false">
+              <span class="reason-top"><span class="reason-index">02</span><span class="reason-icon"><i data-lucide="eye"></i></span></span>
+              <span class="reason-text">Your Lovely Eyes</span>
+            </button>
+            <button type="button" class="reason-card reveal stagger-item" style="--stagger: 2;" aria-pressed="false">
+              <span class="reason-top"><span class="reason-index">03</span><span class="reason-icon"><i data-lucide="sparkles"></i></span></span>
+              <span class="reason-text">Your Cute Laugh</span>
+            </button>
+            <button type="button" class="reason-card reveal stagger-item" style="--stagger: 3;" aria-pressed="false">
+              <span class="reason-top"><span class="reason-index">04</span><span class="reason-icon"><i data-lucide="heart-handshake"></i></span></span>
+              <span class="reason-text">Your Caring Nature</span>
+            </button>
+            <button type="button" class="reason-card reveal stagger-item" style="--stagger: 4;" aria-pressed="false">
+              <span class="reason-top"><span class="reason-index">05</span><span class="reason-icon"><i data-lucide="flower-2"></i></span></span>
+              <span class="reason-text">Your Innocence</span>
+            </button>
+            <button type="button" class="reason-card reveal stagger-item" style="--stagger: 5;" aria-pressed="false">
+              <span class="reason-top"><span class="reason-index">06</span><span class="reason-icon"><i data-lucide="flame"></i></span></span>
+              <span class="reason-text">Your Cute Anger</span>
+            </button>
+            <button type="button" class="reason-card reveal stagger-item" style="--stagger: 6;" aria-pressed="false">
+              <span class="reason-top"><span class="reason-index">07</span><span class="reason-icon"><i data-lucide="sun"></i></span></span>
+              <span class="reason-text">Your Beautiful Hair</span>
+            </button>
+            <button type="button" class="reason-card reveal stagger-item" style="--stagger: 7;" aria-pressed="false">
+              <span class="reason-top"><span class="reason-index">08</span><span class="reason-icon"><i data-lucide="music"></i></span></span>
+              <span class="reason-text">Your Sweet Voice</span>
+            </button>
+            <button type="button" class="reason-card reveal stagger-item" style="--stagger: 8;" aria-pressed="false">
+              <span class="reason-top"><span class="reason-index">09</span><span class="reason-icon"><i data-lucide="heart"></i></span></span>
+              <span class="reason-text">The Way You Love &amp; Care For Me</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           [09] OUR LOVE SCRAPBOOK (3D PAGE TURN)
+      =========================================== -->
+      <section id="scrapbook" class="scrapbook-section" data-theme-tone="champagne">
+        <div class="section-header reveal">
+          <p class="section-tag">
+            <i data-lucide="book-open"></i>
+            <span>Our Love Scrapbook</span>
+          </p>
+          <h2 class="section-title">Pages From Our Keepsake Album</h2>
+          <p class="section-description">
+            Turn the pages to revisit every chapter of how we became us.
+          </p>
+        </div>
+
+        <div class="scrapbook-stage reveal">
+          <div class="scrapbook-book" id="scrapbookBook">
+            <!-- Page 1 -->
+            <article class="scrapbook-page is-current" data-page="0">
+              <div class="scrapbook-sheet">
+                <div class="scrapbook-left">
+                  <div class="scrapbook-photo-frame">
+                    <img src="assets/images/gallery/photo-4.webp" alt="Memory 4 in Scrapbook" loading="lazy" />
+                  </div>
+                </div>
+                <div class="scrapbook-right">
+                  <span class="scrapbook-chapter">Chapter I · July 2025</span>
+                  <h3 class="scrapbook-heading">Our Story Begins</h3>
+                  <p class="scrapbook-note">
+                    I first saw you on Instagram, sent you a follow request, and you
+                    accepted it. Soon, you followed me back, and a simple "Hi"
+                    turned into long conversations and close friendship.
+                  </p>
+                  <span class="scrapbook-page-num">Page 01</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Page 2 -->
+            <article class="scrapbook-page" data-page="1">
+              <div class="scrapbook-sheet">
+                <div class="scrapbook-left">
+                  <div class="scrapbook-photo-frame">
+                    <img src="assets/images/gallery/photo-5.webp" alt="Memory 5 in Scrapbook" loading="lazy" />
+                  </div>
+                </div>
+                <div class="scrapbook-right">
+                  <span class="scrapbook-chapter">Chapter II · Jan – Feb 2026</span>
+                  <h3 class="scrapbook-heading">Crush Reveal &amp; Proposal</h3>
+                  <p class="scrapbook-note">
+                    You liked my Instagram Notes almost every day. In January 2026,
+                    you told me I was your crush—and in February 2026, I said "I
+                    Love You" on WhatsApp and we officially became us.
+                  </p>
+                  <span class="scrapbook-page-num">Page 02</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Page 3 -->
+            <article class="scrapbook-page" data-page="2">
+              <div class="scrapbook-sheet">
+                <div class="scrapbook-left">
+                  <div class="scrapbook-photo-frame">
+                    <img src="assets/images/gallery/photo-1.webp" alt="Memory 1 in Scrapbook" loading="lazy" />
+                  </div>
+                </div>
+                <div class="scrapbook-right">
+                  <span class="scrapbook-chapter">Chapter III · 15 March 2026</span>
+                  <h3 class="scrapbook-heading">In Front of GNIT &amp; Baromandir Ghat</h3>
+                  <p class="scrapbook-note">
+                    The day I finally met you in your beautiful Pink Churidar. I
+                    brought a rose bouquet and gifts, hoping to make your smile
+                    even brighter.
+                  </p>
+                  <span class="scrapbook-page-num">Page 03</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Page 4 -->
+            <article class="scrapbook-page" data-page="3">
+              <div class="scrapbook-sheet">
+                <div class="scrapbook-left">
+                  <div class="scrapbook-photo-frame">
+                    <img src="assets/images/gallery/photo-3.webp" alt="Memory 3 in Scrapbook" loading="lazy" />
+                  </div>
+                </div>
+                <div class="scrapbook-right">
+                  <span class="scrapbook-chapter">Chapter IV · Sweetest Memory</span>
+                  <h3 class="scrapbook-heading">The Black Poly Bag Search</h3>
+                  <p class="scrapbook-note">
+                    Going from one shop to another searching for a black poly bag
+                    for the bouquet turned a small hostel problem into one of our
+                    funniest and sweetest memories forever.
+                  </p>
+                  <span class="scrapbook-page-num">Page 04</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="scrapbook-controls">
+            <button type="button" id="scrapPrevBtn" class="replay-btn" disabled>
+              <i data-lucide="chevron-left"></i>
+              <span>Previous Page</span>
+            </button>
+            <span class="scrapbook-indicator" id="scrapIndicator" aria-live="polite">
+              Page 1 of 4
+            </span>
+            <button type="button" id="scrapNextBtn" class="replay-btn">
+              <span>Next Page</span>
+              <i data-lucide="chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           [15] OUR LOVE CONSTELLATION (INTERACTIVE CANVAS)
+      =========================================== -->
+      <section id="love-constellation" class="constellation-section" data-theme-tone="burgundy">
+        <div class="section-header reveal">
+          <p class="section-tag constellation-tag">
+            <i data-lucide="sparkles"></i>
+            <span>Our Love Constellation</span>
+          </p>
+          <h2 class="section-title constellation-title">Written Among The Stars</h2>
+          <p class="section-description constellation-desc">
+            Click any glowing star in our heart constellation to read the memory it holds.
+          </p>
+        </div>
+
+        <div class="constellation-stage reveal">
+          <div class="constellation-sky">
+            <canvas
+              id="constellationCanvas"
+              class="constellation-canvas"
+              aria-label="Interactive heart star constellation"
+            ></canvas>
+
+            <!-- Accessible Star Hotspots Overlay -->
+            <div class="constellation-nodes" id="constellationNodes"></div>
+
+            <!-- Memory Popup Card -->
+            <div
+              class="constellation-popup"
+              id="constellationPopup"
+              role="dialog"
+              aria-live="polite"
+              aria-label="Constellation star memory"
+              hidden
+            >
+              <button
+                type="button"
+                class="constellation-popup-close"
+                id="constellationClose"
+                aria-label="Close memory popup"
+              >
+                <i data-lucide="x"></i>
+              </button>
+              <span class="popup-date" id="popupDate"></span>
+              <h3 class="popup-title" id="popupTitle"></h3>
+              <p class="popup-body" id="popupBody"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           [11] MAGICAL ENVELOPE & HANDWRITTEN LETTER
+      =========================================== -->
+      <section id="birthday-letter" class="birthday-letter" data-theme-tone="champagne">
+        <div class="section-header reveal">
+          <p class="section-tag">
+            <i data-lucide="mail"></i>
+            <span>A Little Letter For You</span>
+          </p>
+          <h2 class="section-title">To My Dearest Diya</h2>
+          <p class="section-description">
+            There are some feelings that words can never fully express... but
+            today, I want to try.
+          </p>
+        </div>
+
+        <div class="letter-experience">
+          <div class="envelope-stage" id="envelopeStage">
+            <p class="envelope-prompt">A Little Letter For You — Click the golden seal to open</p>
+
+            <div
+              class="envelope-wrapper tilt-3d"
+              data-tilt-strength="6"
+              id="envelopeWrapper"
+              role="button"
+              tabindex="0"
+              aria-label="Open birthday love letter envelope"
+              aria-expanded="false"
+            >
+              <div class="envelope-shadow" aria-hidden="true"></div>
+
+              <div class="envelope-body">
+                <div class="envelope-back" aria-hidden="true"></div>
+
+                <div class="envelope-letter-preview" aria-hidden="true">
+                  <span class="preview-line short"></span>
+                  <span class="preview-title">Dear Diya,</span>
+                  <span class="preview-line"></span>
+                  <span class="preview-line"></span>
+                  <span class="preview-line medium"></span>
+                </div>
+
+                <div class="envelope-pocket-left" aria-hidden="true"></div>
+                <div class="envelope-pocket-right" aria-hidden="true"></div>
+                <div class="envelope-pocket-bottom" aria-hidden="true"></div>
+
+                <div class="envelope-flap" aria-hidden="true">
+                  <span class="flap-front"></span>
+                  <span class="flap-inner"></span>
+                </div>
+
+                <div class="envelope-seal" id="envelopeSeal" aria-hidden="true">
+                  <span class="seal-half seal-left"></span>
+                  <span class="seal-half seal-right"></span>
+                  <span class="seal-heart">♥</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="letter-container" id="letterContainer" aria-hidden="true">
+            <div class="letter-paper" id="letterPaper">
+              <div class="letter-border-inner" aria-hidden="true"></div>
+
+              <div class="writing-pen-float" id="writingPen" aria-hidden="true">
+                <svg viewBox="0 0 42 42" fill="none">
+                  <path
+                    d="M32 4 L38 10 L17 31 L7 35 L11 25 Z"
+                    fill="url(#penBodyGrad)"
+                    stroke="#572B3A"
+                    stroke-width="1.3"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M11 25 L17 31 L7 35 Z" fill="#E8D5B7" stroke="#572B3A" stroke-width="1.1" />
+                  <circle cx="12" cy="30" r="1.4" fill="#572B3A" />
+                  <path d="M25 11 L31 17" stroke="#FFF9F3" stroke-width="1.4" />
+                  <defs>
+                    <linearGradient id="penBodyGrad" x1="7" y1="35" x2="38" y2="4" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#8C485F" />
+                      <stop offset="50%" stop-color="#572B3A" />
+                      <stop offset="100%" stop-color="#C59B5F" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+
+              <div class="letter-header-ornament" aria-hidden="true">
+                <span class="letter-flourish"></span>
+                <span class="letter-wax-seal">
+                  <i data-lucide="heart"></i>
+                </span>
+                <span class="letter-flourish"></span>
+              </div>
+
+              <div class="letter-content">
+                <div class="letter-body-flow">
+                  <span id="typed-letter" class="ink-text" aria-live="polite"></span><span id="penCaret" class="pen-caret" aria-hidden="true"></span>
+                </div>
+
+                <div class="letter-signature-wrap" id="letterSignature">
+                  <svg
+                    class="signature-heart-svg"
+                    viewBox="0 0 140 54"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      id="signaturePath"
+                      class="signature-path"
+                      d="M14 36 C32 34, 48 28, 60 20 C64 14, 72 14, 74 21 C76 14, 84 14, 88 20 C92 27, 81 36, 74 42 C67 36, 56 27, 60 20 M88 28 C100 32, 114 30, 128 24"
+                      stroke="#572B3A"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <p class="letter-forever-note">Forever Yours</p>
+                </div>
+              </div>
+
+              <div class="letter-footer-actions">
+                <span class="letter-written-tag">Written with all my heart</span>
+                <button type="button" id="replayLetterBtn" class="replay-btn">
+                  <i data-lucide="rotate-ccw"></i>
+                  <span>Replay Animation</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           [16] OUR FUTURE DREAMS
+      =========================================== -->
+      <section id="future-dreams" class="dreams-section" data-theme-tone="ivory">
+        <div class="section-header reveal">
+          <p class="section-tag">
+            <i data-lucide="sparkles"></i>
+            <span>Our Future Dreams</span>
+          </p>
+          <h2 class="section-title">Everything I Look Forward To With You</h2>
+          <p class="section-description">
+            Simple, heartfelt wishes for every tomorrow we share together.
+          </p>
+        </div>
+
+        <!-- Personal dream cards — text can be edited directly below -->
+        <div class="dreams-grid">
+          <article class="dream-card reveal stagger-item" style="--stagger: 0;" data-editable-dream>
+            <span class="dream-icon"><i data-lucide="message-circle-heart"></i></span>
+            <h3>Endless Conversations</h3>
+            <p>More late-night talks, shared laughter, and turning ordinary days into warm memories.</p>
+          </article>
+
+          <article class="dream-card reveal stagger-item" style="--stagger: 1;" data-editable-dream>
+            <span class="dream-icon"><i data-lucide="footprints"></i></span>
+            <h3>Quiet Walks Together</h3>
+            <p>More peaceful evenings side by side, holding hands without watching the clock.</p>
+          </article>
+
+          <article class="dream-card reveal stagger-item" style="--stagger: 2;" data-editable-dream>
+            <span class="dream-icon"><i data-lucide="camera"></i></span>
+            <h3>A Thousand More Pictures</h3>
+            <p>Filling new pages of our scrapbook with candid smiles and unforgettable moments.</p>
+          </article>
+
+          <article class="dream-card reveal stagger-item" style="--stagger: 3;" data-editable-dream>
+            <span class="dream-icon"><i data-lucide="heart-handshake"></i></span>
+            <h3>Always Choosing You</h3>
+            <p>Standing beside you through every happiness and every challenge, year after year.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           [12] 3D CAKE, [13] 3D GIFT BOX & [14] SECRET LOVE VAULT
+      =========================================== -->
+      <section id="grand-finale" class="grand-finale" data-theme-tone="blush">
+        <div class="section-header reveal">
+          <p class="section-tag">
+            <i data-lucide="cake"></i>
+            <span>Birthday Celebration</span>
+          </p>
+          <h2 class="section-title">Make a Wish &amp; Unwrap Your Surprises</h2>
+          <p class="section-description">
+            Blow out the candles, cut a slice of cake, unwrap your gift, and unlock the secret vault.
+          </p>
+        </div>
+
+        <div class="finale-wrapper">
+          <!-- [12] Interactive 3D Layered Birthday Cake -->
+          <div class="cake-stage reveal" id="cakeStage">
+            <p class="cake-status-message" id="cakeStatusMessage" aria-live="polite">
+              Make a Wish, Diya!
+            </p>
+
+            <div class="cake-scene tilt-3d" data-tilt-strength="5">
+              <div class="cake-knife" id="cakeKnife" aria-hidden="true">
+                <span class="knife-handle"></span>
+                <span class="knife-bolster"></span>
+                <span class="knife-blade"></span>
+              </div>
+
+              <div
+                class="cake"
+                id="birthdayCake"
+                role="img"
+                aria-label="3D layered birthday cake with strawberries and five flickering candles"
+              >
+                <div class="cake-stand" aria-hidden="true">
+                  <span class="stand-plate"></span>
+                  <span class="stand-stem"></span>
+                  <span class="stand-base"></span>
+                </div>
+
+                <div class="cake-main-body">
+                  <div class="cake-bottom">
+                    <span class="tier-top-ellipse tier-top-bottom"></span>
+                    <span class="cake-piping-bottom"></span>
+                  </div>
+                  <div class="cake-middle">
+                    <span class="tier-top-ellipse tier-top-middle"></span>
+                  </div>
+                  <div class="cake-top">
+                    <span class="tier-top-ellipse tier-top-upper"></span>
+                  </div>
+                  <div class="cake-icing"></div>
+
+                  <div class="cake-inside-reveal" aria-hidden="true">
+                    <div class="inside-sponge"></div>
+                    <div class="inside-cream"></div>
+                    <div class="inside-berry"></div>
+                    <div class="inside-sponge"></div>
+                    <div class="inside-cream"></div>
+                  </div>
+
+                  <div class="cake-strawberries" aria-hidden="true">
+                    <span class="strawberry s1"></span>
+                    <span class="strawberry s2"></span>
+                    <span class="strawberry s3"></span>
+                    <span class="strawberry s4"></span>
+                  </div>
+
+                  <div class="candles">
+                    <span class="candle"><span class="flame" data-flame="0"></span></span>
+                    <span class="candle"><span class="flame" data-flame="1"></span></span>
+                    <span class="candle"><span class="flame" data-flame="2"></span></span>
+                    <span class="candle"><span class="flame" data-flame="3"></span></span>
+                    <span class="candle"><span class="flame" data-flame="4"></span></span>
+                  </div>
+                </div>
+
+                <div class="cake-slice-group" id="cakeSliceGroup" aria-hidden="true">
+                  <div class="slice-plate"></div>
+                  <div class="cake-slice">
+                    <div class="slice-side-cut">
+                      <span class="sl-sponge"></span>
+                      <span class="sl-cream"></span>
+                      <span class="sl-berry"></span>
+                      <span class="sl-sponge"></span>
+                    </div>
+                    <div class="slice-back-crust"></div>
+                    <div class="slice-top-wedge"></div>
+                    <div class="slice-strawberry"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cake-controls">
+              <button type="button" class="cake-btn magnetic-btn" id="blowCandlesBtn">
+                <i data-lucide="wind"></i>
+                <span>Blow Candles 🕯️</span>
+              </button>
+
+              <button type="button" class="cake-btn magnetic-btn" id="cutCakeBtn" hidden>
+                <i data-lucide="utensils"></i>
+                <span>Cut The Cake 🍰</span>
+              </button>
+
+              <button type="button" class="replay-btn" id="replayCakeBtn" hidden>
+                <i data-lucide="rotate-ccw"></i>
+                <span>Replay Cake Celebration</span>
+              </button>
+            </div>
+
+            <p class="cake-celebration-banner" id="cakeCelebrationBanner" aria-live="polite">
+              Happy Birthday, My Love!
+            </p>
+          </div>
+
+          <!-- [13] True 3D Champagne-Gold & Rose-Pink Gift Box -->
+          <div class="gift-v4-wrapper reveal" id="giftWrapper">
+            <p class="gift-intro-heading">I Have One More Surprise For You</p>
+            <p class="gift-sub-prompt">Click the 3D gift box to untie the ribbon</p>
+
+            <div class="gift-stage tilt-3d" data-tilt-strength="6">
+              <div class="gift-sparkles" aria-hidden="true">
+                <span class="g-sparkle gs1">✦</span>
+                <span class="g-sparkle gs2">✦</span>
+                <span class="g-sparkle gs3">♥</span>
+                <span class="g-sparkle gs4">✦</span>
+              </div>
+
+              <div class="gift-golden-light" aria-hidden="true"></div>
+
+              <div
+                class="gift-v4"
+                id="giftBox"
+                role="button"
+                tabindex="0"
+                aria-label="Open 3D champagne gold birthday gift box"
+                aria-expanded="false"
+              >
+                <div class="gift-3d-cube">
+                  <div class="gift-face gift-face-back"></div>
+                  <div class="gift-face gift-face-left"></div>
+                  <div class="gift-face gift-face-right"></div>
+                  <div class="gift-face gift-face-bottom"></div>
+                  <div class="gift-face gift-face-front">
+                    <div class="gift-v4-ribbon-v"></div>
+                    <div class="gift-v4-ribbon-h"></div>
+                  </div>
+                  <div class="gift-inner-glow" aria-hidden="true"></div>
+
+                  <div class="gift-3d-lid">
+                    <div class="lid-top">
+                      <div class="gift-v4-ribbon-v"></div>
+                      <div class="gift-v4-ribbon-h-top"></div>
+                    </div>
+                    <div class="lid-front">
+                      <div class="gift-v4-ribbon-v"></div>
+                    </div>
+                    <div class="lid-left"></div>
+                    <div class="lid-right"></div>
+
+                    <div class="gift-ribbon-tails" aria-hidden="true">
+                      <span class="tail-left"></span>
+                      <span class="tail-right"></span>
+                    </div>
+                    <div class="gift-v4-bow" aria-hidden="true">
+                      <span class="left-loop"></span>
+                      <span class="right-loop"></span>
+                      <span class="center-knot"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="gift-v4-btn magnetic-btn" id="giftToggleBtn">
+              Open My Gift ❤️
+            </button>
+
+            <div class="gift-v4-message" id="giftMessageCard" aria-live="polite">
+              <p class="gift-quote">
+                "Some gifts cannot be wrapped. You are my favourite gift."
+              </p>
+              <h3>🎉 Surprise! 🎉</h3>
+              <p>
+                You are the most beautiful gift life has ever given me. Thank
+                you for filling my life with happiness, laughter, and endless
+                love. Happy Birthday, My Love ❤️
+              </p>
+            </div>
+          </div>
+
+          <!-- [14] Secret Love Vault & [19] Interactive 3D Heart -->
+          <div class="vault-wrapper reveal" id="loveVault">
+            <p class="section-tag">
+              <i data-lucide="key-round"></i>
+              <span>Secret Love Vault</span>
+            </p>
+            <h3 class="vault-heading">A Hidden Keepsake Locked With My Heart</h3>
+
+            <div class="vault-box" id="vaultBox">
+              <div class="vault-doors" aria-hidden="true">
+                <span class="vault-door vault-door-left"></span>
+                <span class="vault-door vault-door-right"></span>
+              </div>
+
+              <div class="vault-lock-stage" id="vaultLockStage">
+                <!-- Glowing Locked 3D-Style Heart -->
+                <button
+                  type="button"
+                  class="vault-heart-lock"
+                  id="vaultUnlockBtn"
+                  aria-label="Use golden key to unlock Secret Love Vault"
+                  aria-expanded="false"
+                >
+                  <span class="vault-heart-halo" aria-hidden="true"></span>
+                  <span class="vault-heart-3d" aria-hidden="true">♥</span>
+                  <span class="vault-key" id="vaultKey" aria-hidden="true">
+                    <i data-lucide="key-round"></i>
+                  </span>
+                </button>
+                <p class="vault-prompt">Click the glowing heart to turn the golden key</p>
+              </div>
+
+              <div class="vault-secret-content" id="vaultSecretContent" aria-live="polite">
+                <p class="vault-secret-title">Unlocked With Love ❤️</p>
+                <p class="vault-secret-message">
+                  "On your birthday, I have only one promise—to stand beside you
+                  through every happiness and every challenge. No matter what
+                  life brings, I'll always choose you."
+                </p>
+                <div class="vault-actions">
+                  <button type="button" id="vaultHeartBurstBtn" class="hero-btn magnetic-btn">
+                    <i data-lucide="heart"></i>
+                    <span>Send Floating Hearts</span>
+                  </button>
+                  <button type="button" id="vaultReplayBtn" class="replay-btn">
+                    <i data-lucide="rotate-ccw"></i>
+                    <span>Lock &amp; Replay Vault</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           [20] CINEMATIC GRAND FINALE
+      =========================================== -->
+      <section
+        id="cinematic-ending"
+        class="cinematic-ending"
+        data-theme-tone="burgundy"
+        aria-label="Cinematic Birthday Finale"
+      >
+        <canvas id="finaleCanvas" class="finale-canvas" aria-hidden="true"></canvas>
+
+        <div class="ending-inner">
+          <div class="ending-heart-wrap" aria-hidden="true">
+            <span class="ending-heart-glow"></span>
+            <svg class="ending-heart-svg" viewBox="0 0 48 44" fill="none">
+              <path
+                d="M24 40 C24 40 4 27 4 14 C4 7.8 8.8 3.5 14.5 3.5 C18.6 3.5 21.9 5.8 24 9.3 C26.1 5.8 29.4 3.5 33.5 3.5 C39.2 3.5 44 7.8 44 14 C44 27 24 40 24 40 Z"
+                fill="url(#endingHeartGrad)"
+                stroke="#E8D5B7"
+                stroke-width="1.3"
+              />
+              <defs>
+                <linearGradient id="endingHeartGrad" x1="4" y1="4" x2="44" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F5DDE2" />
+                  <stop offset="50%" stop-color="#C98791" />
+                  <stop offset="100%" stop-color="#E8D5B7" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <h2
+            class="ending-title"
+            id="endingTitle"
+            data-text="Happy Birthday, Diya"
+            aria-label="Happy Birthday, Diya"
+          ></h2>
+
+          <p class="ending-subtitle" id="endingSubtitle">
+            You Are My Favourite Person
+          </p>
+
+          <p class="ending-forever" id="endingForever">
+            I LOVE YOU FOREVER ❤️
+          </p>
+
+          <p class="ending-closing-note">
+            Thank you for being the most beautiful part of my life.
+          </p>
+
+          <button
+            type="button"
+            id="watchAgainBtn"
+            class="watch-again-btn magnetic-btn"
+          >
+            <i data-lucide="rotate-ccw"></i>
+            <span>Watch Our Story Again</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==========================================
+         GALLERY LIGHTBOX
+    =========================================== -->
+    <div
+      class="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Memory photograph preview"
+      aria-hidden="true"
+    >
+      <button type="button" class="lightbox-close" aria-label="Close">
+        <i data-lucide="x"></i>
+      </button>
+
+      <button type="button" class="lightbox-prev" aria-label="Previous">
+        <i data-lucide="chevron-left"></i>
+      </button>
+
+      <div class="lightbox-stage">
+        <img class="lightbox-image" src="" alt="Preview" />
+        <p class="lightbox-counter" aria-live="polite">1 / 6</p>
+      </div>
+
+      <button type="button" class="lightbox-next" aria-label="Next">
+        <i data-lucide="chevron-right"></i>
+      </button>
+    </div>
+
+    <!-- ==========================================
+         [17] PREMIUM VINYL MUSIC PLAYER & BACK TO TOP
+    =========================================== -->
+    <audio id="bgMusic" loop preload="none">
+      <source src="assets/audio/birthday.mp3" type="audio/mpeg" />
+    </audio>
+
+    <div class="music-player" id="musicPlayer" aria-label="Birthday Music Player">
+      <button
+        type="button"
+        class="music-toggle"
+        aria-label="Play background music"
+        aria-pressed="false"
+        title="Play Birthday Melody"
+      >
+        <!-- Rotating Vinyl Record -->
+        <span class="music-vinyl" aria-hidden="true">
+          <span class="vinyl-grooves"></span>
+          <span class="vinyl-label"></span>
+          <span class="vinyl-spindle"></span>
+        </span>
+
+        <span class="music-visualizer" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+
+        <span class="music-meta">
+          <span class="music-title">Birthday Melody</span>
+          <span class="music-label">Play Song</span>
+        </span>
+      </button>
+
+      <button
+        type="button"
+        id="musicMuteBtn"
+        class="music-mute-btn"
+        aria-label="Mute music"
+        aria-pressed="false"
+        title="Mute / Unmute"
+      >
+        <i data-lucide="volume-2"></i>
+      </button>
+
+      <div class="music-volume-wrap">
+        <input
+          type="range"
+          id="musicVolume"
+          class="music-volume"
+          min="0"
+          max="1"
+          step="0.05"
+          value="0.7"
+          aria-label="Music volume"
+        />
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="back-to-top"
+      aria-label="Back to Top"
+      title="Back to Top"
+    >
+      <i data-lucide="arrow-up"></i>
+    </button>
+
+    <!-- Desktop Heart Cursor Glow -->
+    <div class="cursor-glow" aria-hidden="true">
+      <span class="cursor-heart">♥</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/effects.js"></script>
+    <script src="assets/js/features.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/cake.js"></script>
+    <script src="assets/js/gift-v4.js"></script>
+  </body>
+</html>
