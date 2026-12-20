@@ -1,21 +1,30 @@
 /* ==========================================
    REAL-TIME CANVAS PHYSICS ENGINE:
    - Intro Golden Dust
-   - Live Falling Rose Petals, Glowing Hearts, Bokeh
+   - Live Falling Rose Petals, Glowing Hearts, Twinkling Stars
    - Physics Fireworks (Rockets + Gravity Bursts)
    - Celebration Confetti, Hearts & Sparkles
-   - Desktop Heart Cursor & Magnetic Buttons
+   - DPR Scaling, Low-Power Optimization & Orientation Handling
 ========================================== */
 document.addEventListener("DOMContentLoaded", () => {
   const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
   const isDesktop = hasFinePointer && window.innerWidth >= 992;
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  const isLowPower =
+    (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+    (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+    window.innerWidth < 768;
+
+  const getDpr = () => Math.min(window.devicePixelRatio || 1, 2);
 
   /* --------------------------------------
      1. Desktop-Only Heart Cursor Glow (RAF)
   -------------------------------------- */
   const glow = document.querySelector(".cursor-glow");
   if (glow) {
-    if (!isDesktop) {
+    if (!isDesktop || prefersReducedMotion) {
       glow.remove();
     } else {
       let tx = -200;
@@ -60,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /* --------------------------------------
      2. Desktop Magnetic Buttons
   -------------------------------------- */
-  if (isDesktop) {
+  if (isDesktop && !prefersReducedMotion) {
     document.querySelectorAll(".magnetic-btn").forEach((btn) => {
       btn.addEventListener("mousemove", (e) => {
         const rect = btn.getBoundingClientRect();
@@ -75,24 +84,34 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* --------------------------------------
-     3. Intro Golden Dust Canvas
+     3. Intro Golden Dust Canvas (DPR Scaled)
   -------------------------------------- */
   const introCanvas = document.getElementById("introParticles");
   let introAnimId = null;
 
   if (introCanvas) {
     const ctx = introCanvas.getContext("2d");
+    let introW = window.innerWidth;
+    let introH = window.innerHeight;
+
     const resizeIntro = () => {
-      introCanvas.width = window.innerWidth;
-      introCanvas.height = window.innerHeight;
+      const dpr = getDpr();
+      introW = window.innerWidth;
+      introH = window.innerHeight;
+      introCanvas.width = Math.round(introW * dpr);
+      introCanvas.height = Math.round(introH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resizeIntro();
     window.addEventListener("resize", resizeIntro, { passive: true });
+    window.addEventListener("orientationchange", () => setTimeout(resizeIntro, 120), {
+      passive: true,
+    });
 
-    const count = window.innerWidth < 768 ? 32 : 55;
+    const count = prefersReducedMotion ? 16 : isLowPower ? 24 : 52;
     const dust = Array.from({ length: count }, () => ({
-      x: Math.random() * introCanvas.width,
-      y: Math.random() * introCanvas.height,
+      x: Math.random() * introW,
+      y: Math.random() * introH,
       r: 1.1 + Math.random() * 2.5,
       vy: -0.22 - Math.random() * 0.42,
       vx: (Math.random() - 0.5) * 0.25,
@@ -107,13 +126,13 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
       if (!document.hidden) {
-        ctx.clearRect(0, 0, introCanvas.width, introCanvas.height);
+        ctx.clearRect(0, 0, introW, introH);
         for (const p of dust) {
           p.x += p.vx + Math.sin(now * 0.001 + p.phase) * 0.18;
           p.y += p.vy;
           if (p.y < -10) {
-            p.y = introCanvas.height + 10;
-            p.x = Math.random() * introCanvas.width;
+            p.y = introH + 10;
+            p.x = Math.random() * introW;
           }
           const pulse = 0.7 + 0.3 * Math.sin(now * 0.003 + p.phase);
           ctx.beginPath();
@@ -136,28 +155,40 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* --------------------------------------
-     4. Live Ambient Canvas:
-        Falling 3D Rose Petals + Rising Hearts + Golden Dust
+     4. Live Ambient Canvas (DPR Scaled):
+        Falling Rose Petals + Hearts + Golden Dust + Stars
   -------------------------------------- */
   const ambientCanvas = document.getElementById("ambientCanvas");
 
   if (ambientCanvas) {
     const ctx = ambientCanvas.getContext("2d");
+    let ambW = window.innerWidth;
+    let ambH = window.innerHeight;
+
     const resizeAmbient = () => {
-      ambientCanvas.width = window.innerWidth;
-      ambientCanvas.height = window.innerHeight;
+      const dpr = getDpr();
+      ambW = window.innerWidth;
+      ambH = window.innerHeight;
+      ambientCanvas.width = Math.round(ambW * dpr);
+      ambientCanvas.height = Math.round(ambH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resizeAmbient();
     window.addEventListener("resize", resizeAmbient, { passive: true });
+    window.addEventListener("orientationchange", () => setTimeout(resizeAmbient, 120), {
+      passive: true,
+    });
 
+    const scale = prefersReducedMotion ? 0.35 : isLowPower ? 0.55 : 1;
     const petalColors = ["#E9B5C0", "#D994A1", "#F5DDE2", "#C98791"];
-    const totalPetals = window.innerWidth < 768 ? 14 : 22;
-    const totalHearts = window.innerWidth < 768 ? 7 : 12;
-    const totalDust = window.innerWidth < 768 ? 14 : 24;
+    const totalPetals = Math.max(6, Math.round(22 * scale));
+    const totalHearts = Math.max(4, Math.round(12 * scale));
+    const totalDust = Math.max(8, Math.round(24 * scale));
+    const totalStars = Math.max(6, Math.round(18 * scale));
 
     const petals = Array.from({ length: totalPetals }, () => ({
-      x: Math.random() * ambientCanvas.width,
-      y: Math.random() * ambientCanvas.height,
+      x: Math.random() * ambW,
+      y: Math.random() * ambH,
       size: 6 + Math.random() * 7,
       vy: 0.45 + Math.random() * 0.7,
       vx: -0.25 + Math.random() * 0.5,
@@ -171,8 +202,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }));
 
     const hearts = Array.from({ length: totalHearts }, () => ({
-      x: Math.random() * ambientCanvas.width,
-      y: Math.random() * ambientCanvas.height,
+      x: Math.random() * ambW,
+      y: Math.random() * ambH,
       size: 11 + Math.random() * 9,
       vy: -0.32 - Math.random() * 0.4,
       phase: Math.random() * Math.PI * 2,
@@ -180,8 +211,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }));
 
     const orbs = Array.from({ length: totalDust }, () => ({
-      x: Math.random() * ambientCanvas.width,
-      y: Math.random() * ambientCanvas.height,
+      x: Math.random() * ambW,
+      y: Math.random() * ambH,
       r: 1.2 + Math.random() * 2.4,
       vy: -0.15 - Math.random() * 0.28,
       vx: (Math.random() - 0.5) * 0.2,
@@ -189,9 +220,9 @@ document.addEventListener("DOMContentLoaded", () => {
       alpha: 0.28 + Math.random() * 0.42,
     }));
 
-    const stars = Array.from({ length: window.innerWidth < 768 ? 10 : 18 }, () => ({
-      x: Math.random() * ambientCanvas.width,
-      y: Math.random() * ambientCanvas.height,
+    const stars = Array.from({ length: totalStars }, () => ({
+      x: Math.random() * ambW,
+      y: Math.random() * ambH,
       size: 2.8 + Math.random() * 3.5,
       phase: Math.random() * Math.PI * 2,
     }));
@@ -208,21 +239,20 @@ document.addEventListener("DOMContentLoaded", () => {
       requestAnimationFrame(renderAmbient);
       if (document.hidden) return;
 
-      ctx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+      ctx.clearRect(0, 0, ambW, ambH);
 
-      // Falling 3D-fluttering rose petals
       for (const p of petals) {
         p.y += p.vy;
         p.x += p.vx + Math.sin(now * 0.0012 + p.swayPhase) * 0.42;
         p.rot += p.vrot;
         p.flip += p.vflip;
 
-        if (p.y > ambientCanvas.height + 24) {
+        if (p.y > ambH + 24) {
           p.y = -24;
-          p.x = Math.random() * ambientCanvas.width;
+          p.x = Math.random() * ambW;
         }
-        if (p.x < -30) p.x = ambientCanvas.width + 20;
-        if (p.x > ambientCanvas.width + 30) p.x = -20;
+        if (p.x < -30) p.x = ambW + 20;
+        if (p.x > ambW + 30) p.x = -20;
 
         ctx.save();
         ctx.translate(p.x, p.y);
@@ -234,13 +264,12 @@ document.addEventListener("DOMContentLoaded", () => {
         ctx.restore();
       }
 
-      // Floating glowing hearts
       for (const h of hearts) {
         h.y += h.vy;
         h.x += Math.sin(now * 0.001 + h.phase) * 0.28;
         if (h.y < -24) {
-          h.y = ambientCanvas.height + 24;
-          h.x = Math.random() * ambientCanvas.width;
+          h.y = ambH + 24;
+          h.x = Math.random() * ambW;
         }
         const glowPulse = 0.75 + 0.25 * Math.sin(now * 0.0025 + h.phase);
         ctx.save();
@@ -253,13 +282,12 @@ document.addEventListener("DOMContentLoaded", () => {
         ctx.restore();
       }
 
-      // Golden glowing particles
       for (const o of orbs) {
         o.y += o.vy;
         o.x += o.vx;
         if (o.y < -10) {
-          o.y = ambientCanvas.height + 10;
-          o.x = Math.random() * ambientCanvas.width;
+          o.y = ambH + 10;
+          o.x = Math.random() * ambW;
         }
         const tw = 0.65 + 0.35 * Math.sin(now * 0.003 + o.phase);
         ctx.beginPath();
@@ -268,7 +296,6 @@ document.addEventListener("DOMContentLoaded", () => {
         ctx.fill();
       }
 
-      // Twinkling ambient stars
       for (const st of stars) {
         const tw = 0.2 + 0.8 * Math.abs(Math.sin(now * 0.002 + st.phase));
         ctx.save();
@@ -317,8 +344,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* --------------------------------------
-     5. Real-Time Physics Fireworks & Confetti Engine
-        Shared by Cake, Gift Box & Grand Finale
+     5. Real-Time Physics Fireworks & Confetti Engine (DPR Scaled)
   -------------------------------------- */
   const fxCanvas = document.getElementById("fxCanvas");
   const finaleCanvas = document.getElementById("finaleCanvas");
@@ -332,21 +358,30 @@ document.addEventListener("DOMContentLoaded", () => {
     const confettiPieces = [];
     const palette = ["#E8D5B7", "#F5DDE2", "#C98791", "#FFD98E", "#FFF9F3", "#A8B5A0"];
     let rafId = null;
+    let logicalW = window.innerWidth;
+    let logicalH = window.innerHeight;
 
     const resize = () => {
+      const dpr = getDpr();
       if (canvas === finaleCanvas && endingSection) {
-        canvas.width = endingSection.clientWidth || window.innerWidth;
-        canvas.height = endingSection.clientHeight || window.innerHeight;
+        logicalW = endingSection.clientWidth || window.innerWidth;
+        logicalH = endingSection.clientHeight || window.innerHeight;
       } else {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+        logicalW = window.innerWidth;
+        logicalH = window.innerHeight;
       }
+      canvas.width = Math.round(logicalW * dpr);
+      canvas.height = Math.round(logicalH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
     window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener("orientationchange", () => setTimeout(resize, 120), {
+      passive: true,
+    });
 
     const detonate = (x, y, color) => {
-      const count = window.innerWidth < 768 ? 34 : 52;
+      const count = isLowPower ? 26 : 50;
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
         const speed = 1.8 + Math.random() * 4.2;
@@ -367,9 +402,9 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const spawnRocket = (targetX) => {
-      const startX = targetX ?? canvas.width * (0.18 + Math.random() * 0.64);
-      const startY = canvas.height - 10;
-      const targetY = canvas.height * (0.15 + Math.random() * 0.32);
+      const startX = targetX ?? logicalW * (0.18 + Math.random() * 0.64);
+      const startY = logicalH - 10;
+      const targetY = logicalH * (0.15 + Math.random() * 0.32);
       const color = palette[Math.floor(Math.random() * palette.length)];
       rockets.push({
         x: startX,
@@ -387,7 +422,7 @@ document.addEventListener("DOMContentLoaded", () => {
       for (let i = 0; i < count; i++) {
         confettiPieces.push({
           kind: i % 5 === 0 ? "heart" : i % 5 === 1 ? "sparkle" : "ribbon",
-          x: Math.random() * canvas.width,
+          x: Math.random() * logicalW,
           y: -20 - Math.random() * 90,
           vx: (Math.random() - 0.5) * 2.4,
           vy: 2.2 + Math.random() * 3.2,
@@ -431,9 +466,8 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.clearRect(0, 0, logicalW, logicalH);
 
-      // Update rockets
       for (let i = rockets.length - 1; i >= 0; i--) {
         const r = rockets[i];
         r.trail.push({ x: r.x, y: r.y });
@@ -441,7 +475,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         r.x += r.vx;
         r.y += r.vy;
-        r.vy += 0.14; // gravity slows ascent
+        r.vy += 0.14;
 
         ctx.strokeStyle = r.color;
         ctx.lineWidth = 2;
@@ -463,7 +497,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
 
-      // Update explosion sparks
       for (let i = sparks.length - 1; i >= 0; i--) {
         const s = sparks[i];
         s.vx *= s.drag;
@@ -495,14 +528,13 @@ document.addEventListener("DOMContentLoaded", () => {
         ctx.restore();
       }
 
-      // Update confetti pieces
       for (let i = confettiPieces.length - 1; i >= 0; i--) {
         const c = confettiPieces[i];
         c.x += c.vx + Math.sin(now * 0.004 + c.tilt) * 0.6;
         c.y += c.vy;
         c.rot += c.vrot;
         c.tilt += 0.08;
-        if (c.y > canvas.height + 30) {
+        if (c.y > logicalH + 30) {
           confettiPieces.splice(i, 1);
           continue;
         }
@@ -527,7 +559,7 @@ document.addEventListener("DOMContentLoaded", () => {
         rafId = requestAnimationFrame(tick);
       } else {
         rafId = null;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.clearRect(0, 0, logicalW, logicalH);
       }
     };
 
@@ -537,18 +569,24 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     };
 
-    return { spawnRocket, spawnConfetti, spawnOriginBurst, ensureRunning, resize, clear: () => {
-      rockets.length = 0;
-      sparks.length = 0;
-      confettiPieces.length = 0;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }};
+    return {
+      spawnRocket,
+      spawnConfetti,
+      spawnOriginBurst,
+      ensureRunning,
+      resize,
+      clear: () => {
+        rockets.length = 0;
+        sparks.length = 0;
+        confettiPieces.length = 0;
+        ctx.clearRect(0, 0, logicalW, logicalH);
+      },
+    };
   };
 
   const fxSystem = createFireworkSystem(fxCanvas);
   const finaleSystem = createFireworkSystem(finaleCanvas);
 
-  // Finale continuous rocket & golden embers loop
   let finaleTimer = null;
   window.startFinaleCanvas = () => {
     if (!finaleSystem || !finaleCanvas) return;
@@ -556,10 +594,10 @@ document.addEventListener("DOMContentLoaded", () => {
     finaleSystem.resize();
     finaleSystem.spawnRocket();
     setTimeout(() => finaleSystem.spawnRocket(), 380);
-    if (!finaleTimer) {
+    if (!finaleTimer && !prefersReducedMotion) {
       finaleTimer = setInterval(() => {
         if (!document.hidden) finaleSystem.spawnRocket();
-      }, 1250);
+      }, isLowPower ? 1750 : 1250);
     }
   };
 
@@ -572,14 +610,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (finaleSystem) finaleSystem.clear();
   };
 
-  // Expose Global Celebration Triggers
   window.launchConfetti = () => {
-    if (fxSystem) fxSystem.spawnConfetti(window.innerWidth < 768 ? 55 : 95);
+    if (fxSystem) fxSystem.spawnConfetti(isLowPower ? 42 : 90);
   };
 
   window.launchFireworks = () => {
     if (!fxSystem) return;
-    for (let i = 0; i < 4; i++) {
+    const count = isLowPower ? 3 : 4;
+    for (let i = 0; i < count; i++) {
       setTimeout(() => fxSystem.spawnRocket(), i * 320);
     }
   };
@@ -589,6 +627,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const rect = originEl
       ? originEl.getBoundingClientRect()
       : { left: window.innerWidth / 2 - 20, top: window.innerHeight / 2, width: 40, height: 40 };
-    fxSystem.spawnOriginBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 30);
+    fxSystem.spawnOriginBurst(
+      rect.left + rect.width / 2,
+      rect.top + rect.height / 2,
+      isLowPower ? 18 : 28,
+    );
   };
 });

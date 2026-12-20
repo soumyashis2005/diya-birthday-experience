@@ -566,7 +566,7 @@ body::before {
   width: min(var(--container), 100%);
   height: 100%;
   margin: 0 auto;
-  padding: 0 5%;
+  padding: 0 max(5%, env(safe-area-inset-left)) 0 max(5%, env(safe-area-inset-right));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -684,12 +684,14 @@ body::before {
   top: var(--nav-height);
   left: 0;
   width: 100%;
+  max-height: calc(100dvh - var(--nav-height));
+  overflow-y: auto;
   background: rgba(255, 249, 243, 0.98);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border-champagne);
   box-shadow: 0 20px 45px rgba(87, 43, 58, 0.14);
-  padding: 20px 7% 28px;
+  padding: 18px 7% calc(28px + env(safe-area-inset-bottom));
   transform: translateY(-14px);
   opacity: 0;
   visibility: hidden;
@@ -3132,11 +3134,11 @@ body::before {
 ========================================== */
 .music-player {
   position: fixed;
-  left: 24px;
-  bottom: 24px;
+  left: max(20px, env(safe-area-inset-left));
+  bottom: max(20px, env(safe-area-inset-bottom));
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   padding: 6px 14px 6px 8px;
   border-radius: 999px;
   background: var(--surface-ivory);
@@ -3211,9 +3213,10 @@ body::before {
   to { transform: rotate(360deg); }
 }
 
-.music-mute-btn {
-  width: 30px;
-  height: 30px;
+.music-mute-btn,
+.music-vol-toggle-btn {
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
@@ -3222,16 +3225,23 @@ body::before {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-.music-mute-btn:hover {
+.music-vol-toggle-btn {
+  display: none;
+}
+
+.music-mute-btn:hover,
+.music-vol-toggle-btn:hover {
   background: rgba(245, 221, 226, 0.45);
   color: var(--burgundy);
 }
 
-.music-player.is-playing .music-mute-btn {
+.music-player.is-playing .music-mute-btn,
+.music-player.is-playing .music-vol-toggle-btn {
   color: var(--champagne);
 }
 
-.music-mute-btn svg {
+.music-mute-btn svg,
+.music-vol-toggle-btn svg {
   width: 15px;
   height: 15px;
 }
@@ -3317,8 +3327,8 @@ body::before {
 
 .back-to-top {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
   width: 48px;
   height: 48px;
   border-radius: 50%;

@@ -195,11 +195,7 @@ body.is-hidden-tab *::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tilt-3d {
-    transform: none !important;
-  }
-
   .floral-accent {
-    transform: none !important;
+    transition: none;
   }
 }

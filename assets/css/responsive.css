@@ -1,9 +1,30 @@
 /* ==========================================
-   LARGE TABLETS & SMALL LAPTOPS (<= 1200px)
+   LARGE DESKTOP (>= 1440px)
 ========================================== */
-@media (max-width: 1200px) {
+@media (min-width: 1440px) {
+  :root {
+    --container: 1280px;
+  }
+
+  section {
+    padding: 124px 8%;
+  }
+}
+
+/* ==========================================
+   LAPTOP (1024px – 1439px)
+========================================== */
+@media (max-width: 1240px) {
   section {
     padding: 96px 6%;
+  }
+
+  .nav-menu {
+    gap: 22px;
+  }
+
+  .nav-link {
+    font-size: 0.86rem;
   }
 
   .meet-cards-grid,
@@ -13,9 +34,9 @@
 }
 
 /* ==========================================
-   TABLETS (<= 992px)
+   TABLET (768px – 1023px)
 ========================================== */
-@media (max-width: 992px) {
+@media (max-width: 1023px) {
   .nav-menu {
     display: none;
   }
@@ -29,13 +50,13 @@
   }
 
   .hero {
-    padding: calc(var(--nav-height) + 32px) 6% 88px;
+    padding: calc(var(--nav-height) + 28px) 6% 84px;
   }
 
   .hero-container {
     grid-template-columns: minmax(0, 1fr);
     text-align: center;
-    gap: 44px;
+    gap: 40px;
   }
 
   .hero-left {
@@ -52,7 +73,7 @@
   }
 
   .hero-image-wrapper {
-    width: min(370px, 85vw);
+    width: min(360px, 84vw);
   }
 
   .hero-floral-badge {
@@ -93,7 +114,7 @@
 
   .polaroid-gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 22px;
+    gap: 26px 20px;
   }
 
   .reasons-grid {
@@ -102,20 +123,20 @@
 }
 
 /* ==========================================
-   MOBILE PHONES (<= 768px)
+   LARGE MOBILE (431px – 767px)
 ========================================== */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   section {
-    padding: 76px 5%;
+    padding: 72px 5%;
   }
 
   .section-header {
-    margin-bottom: 50px;
+    margin-bottom: 46px;
   }
 
   .floral-accent {
-    width: 140px;
-    height: 140px;
+    width: 135px;
+    height: 135px;
   }
 
   .scroll-indicator {
@@ -128,8 +149,12 @@
     gap: 18px;
   }
 
+  .meet-feature-banner {
+    padding: 22px;
+  }
+
   .countdown-card {
-    padding: 30px 18px;
+    padding: 28px 18px;
   }
 
   .countdown-grid {
@@ -143,10 +168,11 @@
 
   .scrapbook-sheet {
     padding: 18px;
+    min-height: 0;
   }
 
   .constellation-sky {
-    height: 390px;
+    height: 380px;
   }
 
   .constellation-popup {
@@ -156,24 +182,13 @@
     padding: 16px 18px;
   }
 
-  .meet-story {
-    padding: 34px 24px;
-  }
-
-  .polaroid-gallery {
-    grid-template-columns: 1fr;
-    max-width: 380px;
-    gap: 28px;
-    margin-bottom: 72px;
-  }
-
   .reasons-grid {
     grid-template-columns: 1fr;
     gap: 16px;
   }
 
   .letter-paper {
-    padding: 38px 24px 36px;
+    padding: 36px 22px 34px;
   }
 
   .letter-border-inner {
@@ -181,12 +196,20 @@
   }
 
   .ink-text {
-    font-size: 1.38rem;
+    font-size: clamp(1.24rem, 4.2vw, 1.45rem);
     line-height: 36px;
   }
 
   .cake-scene {
-    transform: scale(0.92);
+    transform: scale(0.88);
+  }
+
+  .cake.is-cut {
+    transform: translateX(-40px) rotateY(-4deg);
+  }
+
+  .cake.is-cut .cake-slice-group {
+    transform: translate3d(26px, 6px, 24px) scale(1) rotate(-3deg);
   }
 
   .lightbox button {
@@ -194,57 +217,110 @@
     height: 44px;
   }
 
-  .lightbox-close { top: 16px; right: 16px; }
-  .lightbox-prev { left: 12px; }
-  .lightbox-next { right: 12px; }
+  .lightbox-close {
+    top: max(16px, env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
+  }
+  .lightbox-prev {
+    left: max(12px, env(safe-area-inset-left));
+  }
+  .lightbox-next {
+    right: max(12px, env(safe-area-inset-right));
+  }
 
+  /* Touch-friendly Floating Music Player with Volume Popover */
   .music-player {
-    left: 14px;
-    bottom: 14px;
+    left: max(14px, env(safe-area-inset-left));
+    bottom: max(14px, env(safe-area-inset-bottom));
     padding: 5px 10px 5px 6px;
-    gap: 8px;
+    gap: 6px;
+  }
+
+  .music-vol-toggle-btn {
+    display: inline-flex;
   }
 
   .music-volume-wrap {
     display: none;
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 10px);
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: var(--surface-ivory);
+    border: 1px solid var(--border-champagne);
+    box-shadow: var(--shadow-card);
+  }
+
+  .music-player.is-vol-open .music-volume-wrap {
+    display: inline-flex;
+  }
+
+  .music-volume {
+    width: 112px;
   }
 
   .back-to-top {
-    right: 14px;
-    bottom: 14px;
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
     width: 44px;
     height: 44px;
   }
 }
 
+@media (max-width: 519px) {
+  .polaroid-gallery {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+    gap: 26px;
+    margin-bottom: 68px;
+  }
+}
+
 /* ==========================================
-   SMALL MOBILE (<= 480px)
+   STANDARD MOBILE (375px – 430px)
 ========================================== */
-@media (max-width: 480px) {
+@media (max-width: 430px) {
   .hero {
-    padding: calc(var(--nav-height) + 22px) 5% 68px;
+    padding: calc(var(--nav-height) + 14px) 5% 64px;
   }
 
   .hero-tag {
-    padding: 7px 14px;
-    font-size: 0.72rem;
+    padding: 6px 14px;
+    font-size: 0.7rem;
     letter-spacing: 0.12em;
+    margin-bottom: 14px;
+  }
+
+  .hero-heading {
+    margin-bottom: 12px;
+  }
+
+  .hero-divider {
+    margin: 14px 0;
+  }
+
+  .hero-actions {
+    margin-top: 20px;
   }
 
   .hero-btn,
   .intro-enter-btn,
-  .watch-again-btn {
+  .watch-again-btn,
+  .cake-btn,
+  .gift-v4-btn {
     width: 100%;
-    max-width: 290px;
-    padding: 15px 24px;
+    max-width: 280px;
+    min-height: 46px;
+    padding: 13px 20px;
   }
 
   .hero-image-wrapper {
-    width: min(300px, 84vw);
+    width: min(290px, 82vw);
   }
 
   .timeline-item {
-    padding-left: 54px;
+    padding-left: 52px;
   }
 
   .timeline-line {
@@ -259,52 +335,165 @@
   }
 
   .timeline-content {
-    padding: 22px 20px;
+    padding: 22px 18px;
   }
 
   .envelope-wrapper {
-    height: 226px;
+    height: 224px;
   }
 
   .letter-paper {
-    padding: 32px 18px 28px;
+    padding: 30px 16px 26px;
   }
 
   .ink-text {
-    font-size: 1.24rem;
+    font-size: 1.2rem;
     line-height: 34px;
   }
 
   .cake-scene {
-    transform: scale(0.8);
-    height: 270px;
+    transform: scale(0.78);
+    transform-origin: center center;
+    height: 265px;
   }
 
   .cake.is-cut {
-    transform: translateX(-20px);
+    transform: translateX(-48px) rotateY(-4deg);
+  }
+
+  .cake.is-cut .cake-slice-group {
+    transform: translate3d(12px, 6px, 24px) scale(1) rotate(-3deg);
   }
 
   .gift-stage {
-    transform: scale(0.9);
+    transform: scale(0.84);
   }
 
-  .cake-btn,
-  .gift-v4-btn {
-    width: 100%;
-    max-width: 280px;
-    padding: 15px 24px;
+  .gift-sub-prompt {
+    margin-bottom: 130px;
   }
 
   .gift-v4-wrapper.open .gift-v4-message {
-    padding: 24px 20px;
+    padding: 24px 18px;
   }
 
   .vault-box {
-    min-height: 420px;
+    min-height: 410px;
     padding: 28px 18px;
   }
 
   .vault-secret-content {
     padding: 24px 18px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE (320px – 374px)
+========================================== */
+@media (max-width: 374px) {
+  section {
+    padding: 64px 4.5%;
+  }
+
+  .hero {
+    padding: calc(var(--nav-height) + 8px) 4.5% 68px;
+  }
+
+  .hero-title {
+    font-size: 2.15rem;
+  }
+
+  .hero-name {
+    font-size: 2.55rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.02rem;
+    line-height: 1.5;
+  }
+
+  .hero-quote {
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .countdown-grid {
+    gap: 10px;
+  }
+
+  .countdown-unit {
+    padding: 18px 8px;
+  }
+
+  .scrapbook-photo-frame img {
+    height: 210px;
+  }
+
+  .cake-scene {
+    transform: scale(0.66);
+    transform-origin: center center;
+    height: 235px;
+  }
+
+  .cake.is-cut {
+    transform: translateX(-52px) rotateY(-4deg);
+  }
+
+  .cake.is-cut .cake-slice-group {
+    transform: translate3d(10px, 6px, 24px) scale(1) rotate(-3deg);
+  }
+
+  .gift-stage {
+    transform: scale(0.75);
+    height: 215px;
+  }
+
+  .gift-sub-prompt {
+    margin-bottom: 106px;
+  }
+
+  .music-meta {
+    display: none;
+  }
+
+  .music-vinyl {
+    width: 30px;
+    height: 30px;
+  }
+
+  .music-player {
+    padding: 4px 8px 4px 5px;
+    gap: 4px;
+  }
+}
+
+/* ==========================================
+   LANDSCAPE MOBILE ORIENTATION
+========================================== */
+@media (max-height: 540px) and (orientation: landscape) {
+  .hero {
+    min-height: auto;
+    padding: calc(var(--nav-height) + 18px) 6% 48px;
+  }
+
+  .hero-image-wrapper {
+    width: min(260px, 46vw);
+  }
+
+  .scroll-indicator {
+    display: none;
+  }
+
+  .cinematic-intro {
+    overflow-y: auto;
+    padding: 16px;
+  }
+
+  .intro-heart-glow {
+    margin-bottom: 18px;
+  }
+
+  .constellation-sky {
+    height: 310px;
   }
 }

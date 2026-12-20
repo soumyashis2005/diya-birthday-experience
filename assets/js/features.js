@@ -181,6 +181,31 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
+    // Touch swipe support on touchscreen devices
+    const scrapBook = document.getElementById("scrapbookBook");
+    if (scrapBook) {
+      let scrapStartX = 0;
+      scrapBook.addEventListener(
+        "touchstart",
+        (e) => {
+          if (e.changedTouches[0]) scrapStartX = e.changedTouches[0].clientX;
+        },
+        { passive: true },
+      );
+      scrapBook.addEventListener(
+        "touchend",
+        (e) => {
+          if (!e.changedTouches[0]) return;
+          const dx = e.changedTouches[0].clientX - scrapStartX;
+          if (Math.abs(dx) > 45) {
+            if (dx < 0 && pageIndex < scrapPages.length - 1) scrapNextBtn.click();
+            else if (dx > 0 && pageIndex > 0) scrapPrevBtn.click();
+          }
+        },
+        { passive: true },
+      );
+    }
+
     updateScrapbookUI();
 
     window.addEventListener("birthday:resetStory", () => {
@@ -360,19 +385,26 @@ document.addEventListener("DOMContentLoaded", () => {
       popupClose.addEventListener("click", hideMemoryPopup);
     }
 
+    let constW = 800;
+    let constH = 480;
     const resizeConstellation = () => {
-      constCanvas.width = constCanvas.clientWidth || 800;
-      constCanvas.height = constCanvas.clientHeight || 480;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      constW = constCanvas.clientWidth || 800;
+      constH = constCanvas.clientHeight || 480;
+      constCanvas.width = Math.round(constW * dpr);
+      constCanvas.height = Math.round(constH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resizeConstellation();
     window.addEventListener("resize", resizeConstellation, { passive: true });
+    window.addEventListener("orientationchange", () => setTimeout(resizeConstellation, 120), { passive: true });
 
     const drawConstellation = (now = 0) => {
       requestAnimationFrame(drawConstellation);
       if (document.hidden) return;
 
-      const w = constCanvas.width;
-      const h = constCanvas.height;
+      const w = constW;
+      const h = constH;
       ctx.clearRect(0, 0, w, h);
 
       // Background twinkling stars

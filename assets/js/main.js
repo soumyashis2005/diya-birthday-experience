@@ -81,6 +81,11 @@ document.addEventListener("DOMContentLoaded", () => {
       open ? "Close navigation menu" : "Open navigation menu",
     );
     mobileNav.setAttribute("aria-hidden", String(!open));
+
+    const introHidden = !intro || intro.classList.contains("is-dismissed");
+    if (introHidden) {
+      document.body.classList.toggle("no-scroll", open);
+    }
   };
 
   if (navToggle && mobileNav) {

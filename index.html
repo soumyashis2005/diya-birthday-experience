@@ -2,7 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <meta
       name="description"
       content="Happy Birthday, Diya — A luxury cinematic romantic birthday experience and interactive love story."
@@ -1425,7 +1428,19 @@
         <i data-lucide="volume-2"></i>
       </button>
 
-      <div class="music-volume-wrap">
+      <button
+        type="button"
+        id="musicVolToggleBtn"
+        class="music-vol-toggle-btn"
+        aria-label="Adjust volume"
+        aria-expanded="false"
+        aria-controls="musicVolumeWrap"
+        title="Volume"
+      >
+        <i data-lucide="sliders-horizontal"></i>
+      </button>
+
+      <div class="music-volume-wrap" id="musicVolumeWrap">
         <input
           type="range"
           id="musicVolume"

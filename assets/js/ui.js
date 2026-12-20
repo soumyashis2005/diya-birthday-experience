@@ -40,6 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const musicLabel = document.querySelector(".music-label");
   const musicVolume = document.getElementById("musicVolume");
   const musicMuteBtn = document.getElementById("musicMuteBtn");
+  const musicVolToggleBtn = document.getElementById("musicVolToggleBtn");
 
   if (music && musicBtn && musicPlayer) {
     let targetVol = musicVolume ? parseFloat(musicVolume.value) : 0.7;
@@ -120,6 +121,21 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         if (!music.paused) {
           music.volume = targetVol;
+        }
+      });
+    }
+
+    if (musicVolToggleBtn) {
+      musicVolToggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = musicPlayer.classList.toggle("is-vol-open");
+        musicVolToggleBtn.setAttribute("aria-expanded", String(open));
+      });
+
+      document.addEventListener("click", (e) => {
+        if (musicPlayer.classList.contains("is-vol-open") && !musicPlayer.contains(e.target)) {
+          musicPlayer.classList.remove("is-vol-open");
+          musicVolToggleBtn.setAttribute("aria-expanded", "false");
         }
       });
     }
