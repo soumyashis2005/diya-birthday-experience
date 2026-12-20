@@ -1383,9 +1383,41 @@
     </div>
 
     <!-- ==========================================
+         AUTOPLAY FALLBACK OVERLAY (Shown Only If Blocked)
+    =========================================== -->
+    <div
+      id="audioUnlockOverlay"
+      class="audio-unlock-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Start background music"
+      aria-hidden="true"
+      hidden
+    >
+      <div class="audio-unlock-card">
+        <div class="audio-unlock-heart" aria-hidden="true">♥</div>
+        <p class="audio-unlock-eyebrow">A Melody For Diya</p>
+        <button
+          type="button"
+          id="audioUnlockBtn"
+          class="audio-unlock-btn magnetic-btn"
+        >
+          <span>Tap to Enter Our Story ❤️</span>
+        </button>
+        <button
+          type="button"
+          id="audioSkipBtn"
+          class="audio-skip-btn"
+        >
+          Continue without music
+        </button>
+      </div>
+    </div>
+
+    <!-- ==========================================
          [17] PREMIUM VINYL MUSIC PLAYER & BACK TO TOP
     =========================================== -->
-    <audio id="bgMusic" loop preload="none">
+    <audio id="bgMusic" loop preload="auto" playsinline>
       <source src="assets/audio/birthday.mp3" type="audio/mpeg" />
     </audio>
 

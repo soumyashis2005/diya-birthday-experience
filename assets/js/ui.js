@@ -32,7 +32,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* --------------------------------------
-     2. Romantic Music Player (Fade-In/Out & Volume)
+     2. Singleton Music Player:
+        Graceful Autoplay + Cinematic Fallback Overlay
+        + Fade-In/Out + Volume + Mute
   -------------------------------------- */
   const music = document.getElementById("bgMusic");
   const musicPlayer = document.getElementById("musicPlayer");
@@ -41,10 +43,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const musicVolume = document.getElementById("musicVolume");
   const musicMuteBtn = document.getElementById("musicMuteBtn");
   const musicVolToggleBtn = document.getElementById("musicVolToggleBtn");
+  const unlockOverlay = document.getElementById("audioUnlockOverlay");
+  const unlockBtn = document.getElementById("audioUnlockBtn");
+  const skipAudioBtn = document.getElementById("audioSkipBtn");
+  const enterStoryBtn = document.getElementById("enterStoryBtn");
 
-  if (music && musicBtn && musicPlayer) {
+  if (music && musicBtn && musicPlayer && !window.__diyaMusicInitialized) {
+    window.__diyaMusicInitialized = true;
+
     let targetVol = musicVolume ? parseFloat(musicVolume.value) : 0.7;
     let fadeRaf = null;
+    let autoplayBlocked = false;
+    let userPausedOrSkipped = false;
     music.volume = targetVol;
 
     const fadeVolumeTo = (dest, durationMs, onDone) => {
@@ -64,6 +74,17 @@ document.addEventListener("DOMContentLoaded", () => {
       fadeRaf = requestAnimationFrame(step);
     };
 
+    const syncMuteUI = () => {
+      if (!musicMuteBtn) return;
+      musicMuteBtn.setAttribute("aria-pressed", String(music.muted));
+      musicMuteBtn.setAttribute(
+        "aria-label",
+        music.muted ? "Unmute music" : "Mute music",
+      );
+      musicMuteBtn.innerHTML = `<i data-lucide="${music.muted ? "volume-x" : "volume-2"}"></i>`;
+      if (window.lucide) lucide.createIcons();
+    };
+
     const syncMusicUI = (isPlaying) => {
       musicPlayer.classList.toggle("is-playing", isPlaying);
       musicBtn.setAttribute("aria-pressed", String(isPlaying));
@@ -76,35 +97,150 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     };
 
-    musicBtn.addEventListener("click", async () => {
-      try {
-        if (music.paused) {
-          music.volume = 0;
-          await music.play();
-          syncMusicUI(true);
-          fadeVolumeTo(music.muted ? 0 : targetVol, 850);
-        } else {
-          syncMusicUI(false);
-          fadeVolumeTo(0, 500, () => {
-            music.pause();
-            music.volume = targetVol;
-          });
+    const showUnlockOverlay = () => {
+      if (!unlockOverlay || userPausedOrSkipped || !music.paused) return;
+      unlockOverlay.hidden = false;
+      unlockOverlay.setAttribute("aria-hidden", "false");
+      requestAnimationFrame(() => {
+        unlockOverlay.classList.add("is-visible");
+        if (unlockBtn) unlockBtn.focus({ preventScroll: true });
+      });
+    };
+
+    const hideUnlockOverlay = () => {
+      if (!unlockOverlay) return;
+      unlockOverlay.classList.remove("is-visible");
+      unlockOverlay.setAttribute("aria-hidden", "true");
+      setTimeout(() => {
+        if (!unlockOverlay.classList.contains("is-visible")) {
+          unlockOverlay.hidden = true;
         }
-      } catch {
-        syncMusicUI(false);
+      }, 560);
+    };
+
+    // Call music.play() synchronously inside user gesture for iOS Safari & Chrome Mobile
+    const startPlaybackFromGesture = () => {
+      if (!music.paused) {
+        hideUnlockOverlay();
+        return;
+      }
+      autoplayBlocked = false;
+      userPausedOrSkipped = false;
+      music.muted = false;
+      music.volume = Math.min(targetVol, 0.15);
+
+      const playPromise = music.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            syncMusicUI(true);
+            syncMuteUI();
+            hideUnlockOverlay();
+            fadeVolumeTo(targetVol, 900);
+          })
+          .catch(() => {
+            syncMusicUI(false);
+          });
+      } else {
+        syncMusicUI(true);
+        syncMuteUI();
+        hideUnlockOverlay();
+      }
+    };
+
+    // Attempt standard unmuted autoplay on page load (never bypasses browser policy)
+    const attemptInitialAutoplay = () => {
+      music.muted = false;
+      music.volume = Math.min(targetVol, 0.15);
+      const p = music.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          autoplayBlocked = false;
+          syncMusicUI(true);
+          hideUnlockOverlay();
+          fadeVolumeTo(targetVol, 1000);
+        }).catch(() => {
+          autoplayBlocked = true;
+          music.pause();
+          music.volume = targetVol;
+          syncMusicUI(false);
+
+          // If intro has already finished dismissing, present fallback overlay immediately
+          const introEl = document.getElementById("cinematic-intro");
+          if (!introEl || introEl.classList.contains("is-dismissed")) {
+            showUnlockOverlay();
+          }
+        });
+      }
+    };
+
+    attemptInitialAutoplay();
+
+    // When cinematic intro finishes transitioning, show fallback overlay only if autoplay was blocked
+    window.addEventListener("birthday:introEntered", () => {
+      if (autoplayBlocked && music.paused && !userPausedOrSkipped) {
+        setTimeout(() => {
+          if (music.paused && !userPausedOrSkipped) {
+            showUnlockOverlay();
+          }
+        }, 420);
       }
     });
+
+    // If visitor manually clicks "Enter Celebration" on the intro overlay, use that gesture to unlock audio
+    if (enterStoryBtn) {
+      enterStoryBtn.addEventListener("click", () => {
+        if (music.paused && !userPausedOrSkipped) {
+          startPlaybackFromGesture();
+        }
+      });
+    }
+
+    // Fallback overlay interactions
+    if (unlockOverlay) {
+      unlockOverlay.addEventListener("click", (e) => {
+        if (skipAudioBtn && e.target.closest("#audioSkipBtn")) return;
+        startPlaybackFromGesture();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && unlockOverlay.classList.contains("is-visible")) {
+          userPausedOrSkipped = true;
+          hideUnlockOverlay();
+        }
+      });
+    }
+
+    if (skipAudioBtn) {
+      skipAudioBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        userPausedOrSkipped = true;
+        hideUnlockOverlay();
+      });
+    }
+
+    // Floating Music Player Play/Pause
+    musicBtn.addEventListener("click", () => {
+      if (music.paused) {
+        startPlaybackFromGesture();
+      } else {
+        userPausedOrSkipped = true;
+        syncMusicUI(false);
+        fadeVolumeTo(0, 480, () => {
+          music.pause();
+          music.volume = targetVol;
+        });
+      }
+    });
+
+    // Sync UI if browser/OS media controls pause or play audio externally
+    music.addEventListener("play", () => syncMusicUI(true));
+    music.addEventListener("pause", () => syncMusicUI(false));
 
     if (musicMuteBtn) {
       musicMuteBtn.addEventListener("click", () => {
         music.muted = !music.muted;
-        musicMuteBtn.setAttribute("aria-pressed", String(music.muted));
-        musicMuteBtn.setAttribute(
-          "aria-label",
-          music.muted ? "Unmute music" : "Mute music",
-        );
-        musicMuteBtn.innerHTML = `<i data-lucide="${music.muted ? "volume-x" : "volume-2"}"></i>`;
-        if (window.lucide) lucide.createIcons();
+        syncMuteUI();
       });
     }
 
@@ -113,11 +249,7 @@ document.addEventListener("DOMContentLoaded", () => {
         targetVol = parseFloat(musicVolume.value);
         if (music.muted && targetVol > 0) {
           music.muted = false;
-          if (musicMuteBtn) {
-            musicMuteBtn.setAttribute("aria-pressed", "false");
-            musicMuteBtn.innerHTML = '<i data-lucide="volume-2"></i>';
-            if (window.lucide) lucide.createIcons();
-          }
+          syncMuteUI();
         }
         if (!music.paused) {
           music.volume = targetVol;
